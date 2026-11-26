@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c151e">
+<title>Squad Showdown · Touchline</title>
+<script async src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d161f;--panel:#17242f;--line:#34434c;--muted:#a4b4bb;--paper:#f1f5ed;--mint:#a2f8c8;--cyan:#6ee3ee;--gold:#ffd07d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);font:15px/1.45 var(--sans);background:radial-gradient(ellipse at 50% 4%,#182731 0,transparent 58%),linear-gradient(140deg,var(--bg),#0f172a)}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit}button:disabled{cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button{touch-action:manipulation}button,select,input{border-radius:6px}button:enabled:hover{filter:brightness(1.12)}h1,h2,h3,p,ol,ul{margin:0}button svg,.icon{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle}button{transition:filter .14s,background .14s,transform .14s}button:enabled:active{transform:translateY(1px)}[hidden]{display:none!important}.frame{width:min(1272px,94%);margin:0 auto}.nav{background:#0d171f;border-bottom:1px solid #2b3740}.nav-inner{height:65px;display:flex;align-items:center;gap:18px}.brand{font-size:22px;font-weight:850;letter-spacing:-1.25px;display:flex;gap:9px;align-items:center}.brand-mark{width:34px;height:34px;background:var(--mint);color:#102a24;border-radius:8px;display:grid;place-items:center}.brand-mark svg{width:24px;height:24px}.nav-caption{color:var(--muted);border-left:1px solid #40505a;padding-left:18px;font:11px var(--mono);letter-spacing:1.3px;text-transform:uppercase}.nav-tools{margin-left:auto;display:flex;gap:10px}.subtle,.quiet,.select-wrap{background:#1b2934;border:1px solid var(--line);color:#e1e9e8}.subtle,.quiet,.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;font-weight:650;font-size:13px;line-height:1.4}.quiet{background:transparent}.subtle:disabled{opacity:.45}.cta{background:var(--mint);color:#0b3425;border:1px solid #b5ffce;min-height:42px;padding:10px 18px}.icon-only{background:transparent;border:0;padding:7px;color:var(--muted)}.hero{margin-top:22px;position:relative;isolation:isolate;overflow:hidden;min-height:203px;padding:29px 36px;background:linear-gradient(105deg,#172b2e 0%,#193a35 55%,#225745 100%);border:1px solid #3c5b53;border-radius:12px}.hero:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.23;background-image:radial-gradient(#aec9af .7px,transparent .7px);background-size:5px 5px}.hero-art{position:absolute;z-index:-1;right:0;top:0;height:100%;width:48%}.hero-copy{position:relative;width:60%}.eyebrow,.label,.code,.progress-text,.pos,.formation-tag,.count,.kit-key,.section-name,.rank{font:700 10px/1.3 var(--mono);text-transform:uppercase;letter-spacing:1.25px}.eyebrow{display:flex;align-items:center;gap:7px;color:var(--mint);font-size:10px;letter-spacing:1.8px}.eyebrow i{display:inline-block;transform:skew(-22deg);width:4px;height:12px;background:var(--mint);box-shadow:6px 0 var(--mint),12px 0 var(--mint);margin-right:15px}.hero h1{font-family:"Arial Black",Impact,var(--sans);font-weight:950;text-transform:uppercase;font-style:italic;letter-spacing:-3.6px;font-size:clamp(42px,5vw,76px);line-height:1.07;margin:13px 0 8px;color:#f2f6e9}.hero p{color:#d0ded7;font-size:15px}.facts{display:flex;align-items:center;gap:18px;margin-top:18px;color:#d7e5df}.facts span{display:inline-flex;gap:6px;align-items:center;font:600 11px var(--mono)}.facts svg{width:14px;height:14px;color:var(--mint)}.steps{display:grid;grid-template-columns:1fr 1fr 1fr auto;padding:0;list-style:none;gap:0;margin:20px 0 22px}.step{display:flex;align-items:center;gap:9px;font:650 12px var(--sans);color:#93a5ae;white-space:nowrap}.step:after{content:"";flex:1;height:1px;background:#37464f;margin:0 16px 0 8px}.step:last-child:after{display:none}.step:last-child{justify-content:flex-end}.step b{display:grid;place-items:center;border:1px solid #43545e;background:#1c2932;width:25px;height:25px;border-radius:50%;font:600 10px var(--mono)}.step.active{color:var(--mint)}.step.active b,.step.done b{border-color:#75b595;color:var(--mint);background:#203d32}.step.done{color:#c4d7cd}.stage{border:1px solid var(--line);background:linear-gradient(105deg,#1b2a35,#17242e);border-radius:10px;padding:18px 21px;display:flex;align-items:center;gap:15px;min-height:85px}.stage-icon{width:43px;height:43px;border-radius:8px;border:1px solid #435a55;color:var(--mint);background:#233732;display:grid;place-items:center;flex:none}.stage-icon svg{width:23px;height:23px}.stage h2{font-size:21px;letter-spacing:-.65px;line-height:1.25;font-weight:760}.stage p,.team-note,.modal-desc,.report p{color:#b5c4cb;font-size:13px}.stage p{margin-top:4px}.stage-actions{margin-left:auto;display:flex;align-items:center;gap:10px}.stage-flag{display:grid;place-items:center;width:58px;flex:none;font-size:26px}.flag-img{display:inline-flex;align-items:center;justify-content:center;position:relative;isolation:isolate;width:47px;height:32px;overflow:hidden;font-size:26px}.flag-img img{position:absolute;display:block;width:100%;height:auto;max-height:100%;object-fit:contain;inset:0;margin:auto}.progress-text{color:var(--mint);display:block;margin-bottom:3px}.teams{margin:18px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.team{--accent:var(--cyan);background:#17232e;border:1px solid #374954;overflow:hidden;border-radius:11px;min-width:0}.team.b{--accent:var(--gold)}.team-head{padding:15px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid #33454c}.crest{background:var(--accent);color:#152c32;width:35px;height:38px;clip-path:polygon(0 0,100% 0,100% 66%,86% 82%,50% 100%,14% 82%,0 66%);display:grid;place-items:center;font:bold italic 21px Georgia,serif;position:relative;padding-bottom:4px}.crest:before{content:"";position:absolute;inset:3px 3px auto;height:2px;background:#18312d55}.team-title h3{font-weight:750;letter-spacing:-.6px;font-size:20px;line-height:1.15}.team-title .count{color:#a9b7be;font-size:9px;letter-spacing:1px}.team-head .select-wrap,.formation-tag{margin-left:auto}.select-wrap{position:relative;border-radius:5px}.select-wrap select{background:transparent;border:0;font:600 13px var(--mono);padding:7px 31px 7px 10px;appearance:none;color:#e9efef;position:relative;z-index:1}.select-wrap svg{position:absolute;right:8px;top:9px;width:13px;height:13px}.select-wrap option{background:#18232e}.formation-tag{background:#22313c;color:#d3dee2;border:1px solid #44535e;border-radius:5px;padding:6px 9px;font-size:12px}.pitch{position:relative;isolation:isolate;margin:12px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(to bottom,#1b5c48 0%,#1b5c48 10%,#205f4b 10%,#205f4b 20%);aspect-ratio:1.46}.pitch:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(115deg,transparent,#0b342a44),repeating-linear-gradient(115deg,#ffffff06 0 1px,transparent 1px 4px)}.field-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#d2e9cd;stroke-opacity:.46;stroke-width:1.4;fill:none}.rows{position:absolute;inset:4.4% 2.6%;display:flex;flex-direction:column;justify-content:space-around}.row{display:flex;align-items:center;justify-content:space-around;min-height:0}.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:min(21%,110px);border:0;background:transparent;padding:1px 0;min-width:0;position:relative}.shirt{display:block;width:36px;height:30px;filter:drop-shadow(0 2px 2px #05261d70);color:var(--accent)}.shirt svg{width:100%;height:100%;display:block}.pos{color:#f0f5e8;background:#163c32ce;border:1px solid #b4dbc334;line-height:1.2;letter-spacing:.5px;padding:2px 5px;border-radius:3px;font-size:9px}.slot:enabled:hover .shirt{transform:translateY(-2px)}.slot.filled{background:#102c27f0;border:1px solid #85a596;border-radius:5px;padding:4px 2px;gap:1px;max-width:20%;color:#fcfffa}.slot.filled .pos{border:0;background:transparent;color:var(--accent);font-size:9px;padding:0}.player-name{font-size:clamp(9px,1vw,13px);font-weight:680;text-align:center;line-height:1.1;overflow-wrap:anywhere}.slot.filled.primary{border:2px solid #88eab0}.slot.filled.secondary{border:2px solid #ffd469}.slot.filled.mismatch{border:2px solid #ff9294}.rating{font:750 11px var(--mono);color:#fff}.team-foot{display:flex;justify-content:space-between;padding:0 16px 12px;color:#a7bbc0;font:10px var(--mono)}.team-foot span{display:inline-flex;align-items:center;gap:6px}.swatch{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--accent)}.footnote{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #32404a;padding:15px 0 21px;color:#92a4ab;font:11px var(--mono)}.footnote span:first-child{display:flex;gap:7px;align-items:center}.footnote svg{width:14px;height:14px}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#bcccd0;font-size:12px;margin:14px 0}.dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px}.report{background:#172530;border:1px solid var(--line);padding:21px;border-radius:10px;margin:18px 0}.report h3{font-size:19px;font-weight:750}.report ul{padding-left:20px;list-style:disc;margin:13px 0;color:#d6e3e4}.report li+li{margin-top:7px}.scores{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}.scores td,.scores th{padding:7px 8px;border-bottom:1px solid #384751;text-align:right;font-variant-numeric:tabular-nums}.scores th:first-child{text-align:left}.scores thead{color:var(--mint)}dialog{width:min(470px,calc(100% - 28px));max-height:85dvh;overflow:auto;margin:auto;background:#172530;color:var(--paper);border:1px solid #536673;border-radius:13px;box-shadow:0 20px 90px #0008;padding:24px}dialog::backdrop{background:#061019ce;backdrop-filter:blur(4px)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}dialog h2{font-size:24px;font-weight:760;line-height:1.2;letter-spacing:-.7px}.modal-desc{margin:7px 0 16px}.input-wrap{display:flex;align-items:center;gap:9px;background:#0e1a23;border:1px solid #52636c;border-radius:7px;padding:0 11px}.input-wrap input{border:0;background:transparent;color:#fff;width:100%;padding:11px 0;outline:0}.input-wrap:focus-within{border-color:var(--mint)}.choices{margin-top:10px;max-height:min(48dvh,390px);overflow-y:auto;overscroll-behavior:contain}.choice{width:100%;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid #33434c;border-radius:0;padding:10px 5px;text-align:left;background:transparent}.choice:hover,.choice:focus-visible{background:#263a43}.choice strong{display:block;font-size:14px}.choice small{display:block;font:11px var(--mono);color:#adbec4;margin-top:3px}.choice>.icon{margin-left:auto}.no-results{padding:15px;color:var(--muted)}.prediction-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pick-team{background:#21363e;border:1px solid var(--cyan);color:var(--cyan);padding:13px 6px;font-weight:750}.pick-team.b{background:#39332a;border-color:var(--gold);color:var(--gold)}.close-call{display:flex;align-items:center;gap:11px;padding:12px 0 16px}.close-call input{accent-color:var(--mint);width:18px;height:18px}.close-call small{color:#b8c7cf;display:block}.rules{padding-left:21px;margin:12px 0 0;list-style:decimal}.rules li{margin:9px 0;color:#d5dfe4}.rules strong{color:var(--mint)}.sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.scoreline{font-size:clamp(19px,2.3vw,32px)!important}.result-label{color:var(--mint)}.result-label.loss{color:#ffac9f}
+@media(min-width:1500px){.hero{min-height:215px}}
+@media(max-width:850px){.frame{width:95%}.hero{padding:25px;min-height:180px}.hero h1{font-size:5.8vw}.nav-caption{display:none}.teams{gap:10px}.pitch{margin:8px;aspect-ratio:1.15}.stage{padding:15px}.team-head{padding:12px}.slot .shirt{width:32px;height:27px}.step:after{margin:0 8px}.stage-actions{gap:6px}}
+@media(max-width:650px){.frame{width:calc(100% - 24px)}.nav-inner{height:56px;gap:6px}.brand{font-size:20px}.brand-mark{width:29px;height:29px}.nav-tools{gap:5px}.subtle,.quiet{font-size:11px;padding:7px 9px}.nav-tools button svg{width:14px}.nav-tools .helper-label{display:none}.hero{margin-top:13px;padding:17px;min-height:179px}.hero h1{font-size:clamp(31px,7.4vw,47px);letter-spacing:-2px;max-width:80%;line-height:.98;margin:10px 0}.hero-copy{width:80%}.hero p{max-width:76%;font-size:12px}.hero-art{width:42%;right:-4%;opacity:.85;mask-image:linear-gradient(90deg,transparent,#000 15%)}.eyebrow{font-size:8px;letter-spacing:1px}.facts{gap:12px;margin-top:14px}.facts span{font-size:9px}.facts svg{width:11px;height:11px}.steps{margin:15px 0}.step{gap:4px;font-size:10px}.step b{width:19px;height:19px;font-size:9px}.step:after{margin:0 4px}.stage{gap:10px;flex-wrap:wrap}.stage-icon{width:34px;height:34px}.stage h2{font-size:18px}.stage p{font-size:12px}.stage-info{flex:1;min-width:165px}.stage-actions{margin-left:0;justify-content:flex-end}.stage .cta{font-size:12px;min-height:35px;padding:7px 11px}.teams{grid-template-columns:1fr;margin:12px 0;gap:14px}.pitch{aspect-ratio:1.36}.team-head{padding:12px 14px}.player-name{font-size:11px}.footnote{font-size:9px;gap:8px}.legend{gap:8px}.scoreline{font-size:19px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+.pitch{min-height:300px}.pitch.five-rows{min-height:335px}
+@media(max-width:850px){.pitch{min-height:265px}.pitch.five-rows{min-height:315px}}
+@media(max-width:650px){.pitch{min-height:260px}.pitch.five-rows{min-height:318px}}
+@media(max-width:360px){.nav-tools .quiet{font-size:10px;padding:6px}.nav-tools{gap:3px}.hero .facts{gap:7px}.stage{padding:12px}.team-head{padding:11px}}
+.rows{top:4.4%;bottom:4.4%;left:2.6%;right:2.6%}.field-lines,.hero:before,.pitch:before,.flag-img img{top:0;left:0;bottom:0;right:0}
+.pitch{display:flex}.rows{position:relative;inset:auto;top:auto;right:auto;bottom:auto;left:auto;padding:12px 2.6%;flex:1;gap:5px}.row{flex:1 0 auto}.slot.filled{width:auto;flex:1;max-width:110px;margin:0 3px}.rating small{font:500 9px var(--mono);color:#c7d4d1}.team:has(.rating) .pitch{min-height:320px}.team:has(.rating) .five-rows{min-height:390px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="frame nav-inner flex items-center"><div class="brand"><span class="brand-mark" data-icon="pitch"></span>Touchline</div><span class="nav-caption">Draft room</span><div class="nav-tools"><button class="quiet" id="help"><span data-icon="help"></span>How to play</button><button class="subtle" id="auto" aria-label="Auto-Fill Remaining Slots" title="Auto-Fill Remaining Slots"><span data-icon="wand"></span><span>Auto-Fill<span class="helper-label"> Remaining Slots</span></span></button></div></div></header>
+<main class="frame">
+<section class="hero"><svg class="hero-art" viewBox="0 0 570 246" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs>
+<radialGradient id="ballTone" cx="28%" cy="24%" r="82%"><stop stop-color="#fffae6" stop-opacity=".3"/><stop offset=".45" stop-color="#e4f3ed" stop-opacity="0"/><stop offset=".82" stop-color="#193d3e" stop-opacity=".35"/><stop offset="1" stop-color="#041f22" stop-opacity=".88"/></radialGradient>
+<pattern id="ink" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)"><circle cx="1" cy="1" r=".65" fill="#183834" opacity=".67"/></pattern>
+<pattern id="dash" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 11L11 0" stroke="#64bd99" stroke-opacity=".13" stroke-width="2"/></pattern>
+</defs><path fill="url(#dash)" d="M256 0h265L343 246H77z"/><g fill="none" transform="rotate(-24 312 128)" stroke="#72dfb2"><ellipse cx="310" cy="126" rx="185" ry="57" opacity="0.45" stroke-width="1.5"/><ellipse cx="310" cy="126" rx="194" ry="62" opacity="0.41" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="203" ry="67" opacity="0.37" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="212" ry="72" opacity="0.34" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="221" ry="77" opacity="0.30" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="230" ry="82" opacity="0.26" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="239" ry="87" opacity="0.22" stroke-width="0.9"/><ellipse cx="310" cy="126" rx="248" ry="92" opacity="0.18" stroke-width="0.9"/></g><g stroke="#95ffc7" transform="rotate(-24 280 120)"><path d="M18 108h246" stroke-width="3"/><path d="M84 117h151" stroke-width="7"/><path d="M10 124h208" stroke-width="1.5"/><path d="M130 89h92" stroke-width="2"/><path d="M65 149h166" stroke-width="3"/><path d="M142 160h138" stroke-width="1"/><path d="M99 138h156" stroke-width="1"/><path d="M389 134h130" stroke-width="2"/><path d="M400 114h104" stroke-width="1"/></g><circle cx="325" cy="121" r="95" fill="#52796e"/><polygon points="236.52,89.45 237.76,86.02 239.20,82.62 240.82,79.26 242.63,75.96 244.62,72.76 246.77,69.66 249.07,66.68 251.49,63.85 254.03,61.17 254.91,61.27 255.95,61.51 257.13,61.86 258.46,62.34 259.94,62.94 261.55,63.67 263.28,64.51 265.11,65.45 267.04,66.49 266.06,69.81 265.19,73.28 264.43,76.89 263.80,80.61 263.28,84.42 262.90,88.30 262.65,92.22 262.53,96.16 262.53,100.10 260.06,103.10 257.69,106.17 255.42,109.31 253.29,112.49 251.31,115.70 249.48,118.91 247.82,122.11 246.33,125.27 245.02,128.38 242.91,127.84 240.94,127.29 239.11,126.71 237.46,126.12 235.98,125.51 234.70,124.90 233.61,124.29 232.71,123.67 232.01,123.06 231.76,119.31 231.69,115.51 231.81,111.68 232.13,107.85 232.64,104.04 233.34,100.27 234.23,96.57 235.29,92.96" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="307.18,30.94 306.22,32.10 305.28,33.45 304.38,34.99 303.50,36.73 302.68,38.64 301.90,40.72 301.17,42.95 300.50,45.32 299.89,47.81 296.01,49.31 292.12,50.97 288.27,52.79 284.47,54.77 280.74,56.89 277.12,59.13 273.61,61.50 270.25,63.95 267.04,66.49 265.11,65.45 263.28,64.51 261.55,63.67 259.94,62.94 258.46,62.34 257.13,61.86 255.95,61.51 254.91,61.27 254.03,61.17 256.24,58.22 258.61,55.35 261.14,52.59 263.82,49.96 266.63,47.47 269.56,45.13 272.59,42.97 275.69,40.99 278.84,39.19 281.64,37.60 284.57,36.16 287.61,34.87 290.74,33.75 293.96,32.82 297.23,32.07 300.54,31.50 303.86,31.13" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="232.01,123.06 232.71,123.67 233.61,124.29 234.70,124.90 235.98,125.51 237.46,126.12 239.11,126.71 240.94,127.29 242.91,127.84 245.02,128.38 246.33,132.07 247.82,135.79 249.48,139.52 251.31,143.23 253.29,146.91 255.42,150.52 257.69,154.05 260.06,157.48 262.53,160.79 262.53,164.14 262.65,167.46 262.90,170.72 263.28,173.90 263.80,176.97 264.43,179.92 265.19,182.72 266.06,185.38 267.04,187.87 265.11,187.82 263.28,187.63 261.55,187.30 259.94,186.84 258.46,186.23 257.13,185.50 255.95,184.63 254.91,183.64 254.03,182.54 251.49,179.41 249.07,176.12 246.77,172.68 244.62,169.12 242.63,165.44 240.82,161.68 239.20,157.86 237.76,154.00 236.52,150.14 235.29,147.34 234.23,144.45 233.34,141.48 232.64,138.45 232.13,135.38 231.81,132.29 231.69,129.19 231.76,126.11" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="406.19,146.24 407.66,147.15 409.00,148.03 410.17,148.85 411.18,149.63 412.01,150.34 412.65,151.00 413.11,151.58 413.38,152.10 413.48,152.55 412.24,155.98 410.80,159.38 409.18,162.74 407.37,166.04 405.38,169.24 403.23,172.34 400.93,175.32 398.51,178.15 395.97,180.83 393.76,183.78 391.39,186.65 388.86,189.41 386.18,192.04 383.37,194.53 380.44,196.87 377.41,199.03 374.31,201.01 371.16,202.81 370.72,202.77 370.18,202.56 369.54,202.19 368.80,201.64 367.98,200.92 367.06,200.04 366.07,199.00 365.00,197.82 363.86,196.50 366.14,193.94 368.37,191.21 370.53,188.30 372.61,185.23 374.60,182.02 376.48,178.69 378.24,175.27 379.88,171.77 381.38,168.21 384.62,166.14 387.78,163.94 390.85,161.63 393.80,159.22 396.62,156.73 399.27,154.17 401.76,151.56 404.07,148.91" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="417.99,118.94 418.24,122.69 418.31,126.49 418.19,130.32 417.87,134.15 417.36,137.96 416.66,141.73 415.77,145.43 414.71,149.04 413.48,152.55 413.38,152.10 413.11,151.58 412.65,151.00 412.01,150.34 411.18,149.63 410.17,148.85 409.00,148.03 407.66,147.15 406.19,146.24 406.85,142.25 407.35,138.15 407.70,133.98 407.87,129.75 407.87,125.50 407.70,121.24 407.35,117.01 406.85,112.84 406.19,108.73 407.66,106.74 409.00,104.75 410.17,102.78 411.18,100.83 412.01,98.91 412.65,97.05 413.11,95.25 413.38,93.52 413.48,91.86 414.71,94.66 415.77,97.55 416.66,100.52 417.36,103.55 417.87,106.62 418.19,109.71 418.31,112.81 418.24,115.89" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="328.23,198.44 332.25,198.85 336.31,199.12 340.39,199.22 344.46,199.16 348.50,198.94 352.49,198.56 356.39,198.02 360.19,197.33 363.86,196.50 365.00,197.82 366.07,199.00 367.06,200.04 367.98,200.92 368.80,201.64 369.54,202.19 370.18,202.56 370.72,202.77 371.16,202.81 368.36,204.40 365.43,205.84 362.39,207.13 359.26,208.25 356.04,209.18 352.77,209.93 349.46,210.50 346.14,210.87 342.82,211.06 338.97,212.01 335.04,212.79 331.05,213.40 327.02,213.81 322.98,214.03 318.95,214.06 314.96,213.89 311.03,213.54 307.18,213.00 306.22,213.05 305.28,212.91 304.38,212.57 303.50,212.05 302.68,211.33 301.90,210.43 301.17,209.35 300.50,208.10 299.89,206.69 302.86,206.47 305.92,206.07 309.04,205.49 312.23,204.73 315.44,203.79 318.67,202.68 321.89,201.41 325.08,199.99" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="254.03,182.54 254.91,183.64 255.95,184.63 257.13,185.50 258.46,186.23 259.94,186.84 261.55,187.30 263.28,187.63 265.11,187.82 267.04,187.87 270.25,190.52 273.61,193.07 277.12,195.50 280.74,197.79 284.47,199.93 288.27,201.90 292.12,203.68 296.01,205.28 299.89,206.69 300.50,208.10 301.17,209.35 301.90,210.43 302.68,211.33 303.50,212.05 304.38,212.57 305.28,212.91 306.22,213.05 307.18,213.00 303.86,212.08 300.54,210.96 297.23,209.65 293.96,208.14 290.74,206.45 287.61,204.58 284.57,202.55 281.64,200.38 278.84,198.08 275.69,196.97 272.59,195.68 269.56,194.24 266.63,192.63 263.82,190.87 261.14,188.96 258.61,186.93 256.24,184.78" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="350.11,35.31 353.99,36.72 357.88,38.32 361.73,40.10 365.53,42.07 369.26,44.21 372.88,46.50 376.39,48.93 379.75,51.48 382.96,54.13 384.89,54.18 386.72,54.37 388.45,54.70 390.06,55.16 391.54,55.77 392.87,56.50 394.05,57.37 395.09,58.36 395.97,59.46 393.76,57.22 391.39,55.07 388.86,53.04 386.18,51.13 383.37,49.37 380.44,47.76 377.41,46.32 374.31,45.03 371.16,43.92 368.36,41.62 365.43,39.45 362.39,37.42 359.26,35.55 356.04,33.86 352.77,32.35 349.46,31.04 346.14,29.92 342.82,29.00 343.78,28.95 344.72,29.09 345.62,29.43 346.50,29.95 347.32,30.67 348.10,31.57 348.83,32.65 349.50,33.90" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="342.82,29.00 338.97,28.46 335.04,28.11 331.05,27.94 327.02,27.97 322.98,28.19 318.95,28.60 314.96,29.21 311.03,29.99 307.18,30.94 303.86,31.13 300.54,31.50 297.23,32.07 293.96,32.82 290.74,33.75 287.61,34.87 284.57,36.16 281.64,37.60 278.84,39.19 279.28,39.23 279.82,39.44 280.46,39.81 281.20,40.36 282.02,41.08 282.94,41.96 283.93,43.00 285.00,44.18 286.14,45.50 289.81,44.67 293.61,43.98 297.51,43.44 301.50,43.06 305.54,42.84 309.61,42.78 313.69,42.88 317.75,43.15 321.77,43.56 324.92,42.01 328.11,40.59 331.33,39.32 334.56,38.21 337.77,37.27 340.96,36.51 344.08,35.93 347.14,35.53 350.11,35.31 349.50,33.90 348.83,32.65 348.10,31.57 347.32,30.67 346.50,29.95 345.62,29.43 344.72,29.09 343.78,28.95" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="243.81,95.76 242.34,94.85 241.00,93.97 239.83,93.15 238.82,92.37 237.99,91.66 237.35,91.00 236.89,90.42 236.62,89.90 236.52,89.45 235.29,92.96 234.23,96.57 233.34,100.27 232.64,104.04 232.13,107.85 231.81,111.68 231.69,115.51 231.76,119.31 232.01,123.06 231.76,126.11 231.69,129.19 231.81,132.29 232.13,135.38 232.64,138.45 233.34,141.48 234.23,144.45 235.29,147.34 236.52,150.14 236.62,148.48 236.89,146.75 237.35,144.95 237.99,143.09 238.82,141.17 239.83,139.22 241.00,137.25 242.34,135.26 243.81,133.27 243.15,129.16 242.65,124.99 242.30,120.76 242.13,116.50 242.13,112.25 242.30,108.02 242.65,103.85 243.15,99.75" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="243.81,95.76 245.93,93.09 248.24,90.44 250.73,87.83 253.38,85.27 256.20,82.78 259.15,80.37 262.22,78.06 265.38,75.86 268.62,73.79 270.12,70.23 271.76,66.73 273.52,63.31 275.40,59.98 277.39,56.77 279.47,53.70 281.63,50.79 283.86,48.06 286.14,45.50 285.00,44.18 283.93,43.00 282.94,41.96 282.02,41.08 281.20,40.36 280.46,39.81 279.82,39.44 279.28,39.23 278.84,39.19 275.69,40.99 272.59,42.97 269.56,45.13 266.63,47.47 263.82,49.96 261.14,52.59 258.61,55.35 256.24,58.22 254.03,61.17 251.49,63.85 249.07,66.68 246.77,69.66 244.62,72.76 242.63,75.96 240.82,79.26 239.20,82.62 237.76,86.02 236.52,89.45 236.62,89.90 236.89,90.42 237.35,91.00 237.99,91.66 238.82,92.37 239.83,93.15 241.00,93.97 242.34,94.85" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="413.48,91.86 412.24,88.00 410.80,84.14 409.18,80.32 407.37,76.56 405.38,72.88 403.23,69.32 400.93,65.88 398.51,62.59 395.97,59.46 395.09,58.36 394.05,57.37 392.87,56.50 391.54,55.77 390.06,55.16 388.45,54.70 386.72,54.37 384.89,54.18 382.96,54.13 383.94,56.62 384.81,59.28 385.57,62.08 386.20,65.03 386.72,68.10 387.10,71.28 387.35,74.54 387.47,77.86 387.47,81.21 389.94,84.52 392.31,87.95 394.58,91.48 396.71,95.09 398.69,98.77 400.52,102.48 402.18,106.21 403.67,109.93 404.98,113.62 407.09,114.16 409.06,114.71 410.89,115.29 412.54,115.88 414.02,116.49 415.30,117.10 416.39,117.71 417.29,118.33 417.99,118.94 418.24,115.89 418.31,112.81 418.19,109.71 417.87,106.62 417.36,103.55 416.66,100.52 415.77,97.55 414.71,94.66" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="350.11,194.19 349.50,196.68 348.83,199.05 348.10,201.28 347.32,203.36 346.50,205.27 345.62,207.01 344.72,208.55 343.78,209.90 342.82,211.06 346.14,210.87 349.46,210.50 352.77,209.93 356.04,209.18 359.26,208.25 362.39,207.13 365.43,205.84 368.36,204.40 371.16,202.81 374.31,201.01 377.41,199.03 380.44,196.87 383.37,194.53 386.18,192.04 388.86,189.41 391.39,186.65 393.76,183.78 395.97,180.83 395.09,180.73 394.05,180.49 392.87,180.14 391.54,179.66 390.06,179.06 388.45,178.33 386.72,177.49 384.89,176.55 382.96,175.51 379.75,178.05 376.39,180.50 372.88,182.87 369.26,185.11 365.53,187.23 361.73,189.21 357.88,191.03 353.99,192.69" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="417.99,118.94 417.29,118.33 416.39,117.71 415.30,117.10 414.02,116.49 412.54,115.88 410.89,115.29 409.06,114.71 407.09,114.16 404.98,113.62 403.67,116.73 402.18,119.89 400.52,123.09 398.69,126.30 396.71,129.51 394.58,132.69 392.31,135.83 389.94,138.90 387.47,141.90 387.47,145.84 387.35,149.78 387.10,153.70 386.72,157.58 386.20,161.39 385.57,165.11 384.81,168.72 383.94,172.19 382.96,175.51 384.89,176.55 386.72,177.49 388.45,178.33 390.06,179.06 391.54,179.66 392.87,180.14 394.05,180.49 395.09,180.73 395.97,180.83 398.51,178.15 400.93,175.32 403.23,172.34 405.38,169.24 407.37,166.04 409.18,162.74 410.80,159.38 412.24,155.98 413.48,152.55 414.71,149.04 415.77,145.43 416.66,141.73 417.36,137.96 417.87,134.15 418.19,130.32 418.31,126.49 418.24,122.69" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="236.52,150.14 237.76,154.00 239.20,157.86 240.82,161.68 242.63,165.44 244.62,169.12 246.77,172.68 249.07,176.12 251.49,179.41 254.03,182.54 256.24,184.78 258.61,186.93 261.14,188.96 263.82,190.87 266.63,192.63 269.56,194.24 272.59,195.68 275.69,196.97 278.84,198.08 279.28,196.82 279.82,195.38 280.46,193.78 281.20,192.02 282.02,190.11 282.94,188.06 283.93,185.88 285.00,183.59 286.14,181.21 283.86,178.07 281.63,174.77 279.47,171.32 277.39,167.75 275.40,164.08 273.52,160.32 271.76,156.51 270.12,152.66 268.62,148.80 265.38,147.29 262.22,145.70 259.15,144.04 256.20,142.33 253.38,140.57 250.73,138.77 248.24,136.94 245.93,135.11 243.81,133.27 242.34,135.26 241.00,137.25 239.83,139.22 238.82,141.17 237.99,143.09 237.35,144.95 236.89,146.75 236.62,148.48" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="307.18,213.00 311.03,213.54 314.96,213.89 318.95,214.06 322.98,214.03 327.02,213.81 331.05,213.40 335.04,212.79 338.97,212.01 342.82,211.06 343.78,209.90 344.72,208.55 345.62,207.01 346.50,205.27 347.32,203.36 348.10,201.28 348.83,199.05 349.50,196.68 350.11,194.19 347.14,193.11 344.08,191.88 340.96,190.48 337.77,188.94 334.56,187.24 331.33,185.42 328.11,183.47 324.92,181.41 321.77,179.26 317.75,179.96 313.69,180.54 309.61,181.01 305.54,181.35 301.50,181.57 297.51,181.67 293.61,181.64 289.81,181.48 286.14,181.21 285.00,183.59 283.93,185.88 282.94,188.06 282.02,190.11 281.20,192.02 280.46,193.78 279.82,195.38 279.28,196.82 278.84,198.08 281.64,200.38 284.57,202.55 287.61,204.58 290.74,206.45 293.96,208.14 297.23,209.65 300.54,210.96 303.86,212.08" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="350.11,35.31 347.14,35.53 344.08,35.93 340.96,36.51 337.77,37.27 334.56,38.21 331.33,39.32 328.11,40.59 324.92,42.01 321.77,43.56 322.25,45.96 322.74,48.55 323.24,51.31 323.75,54.24 324.26,57.31 324.77,60.51 325.28,63.81 325.78,67.20 326.28,70.64 329.97,72.34 333.70,74.16 337.46,76.10 341.21,78.14 344.93,80.27 348.61,82.49 352.21,84.77 355.72,87.10 359.13,89.47 362.58,88.29 366.01,87.15 369.38,86.08 372.69,85.07 375.90,84.13 379.01,83.28 381.98,82.50 384.80,81.81 387.47,81.21 387.47,77.86 387.35,74.54 387.10,71.28 386.72,68.10 386.20,65.03 385.57,62.08 384.81,59.28 383.94,56.62 382.96,54.13 379.75,51.48 376.39,48.93 372.88,46.50 369.26,44.21 365.53,42.07 361.73,40.10 357.88,38.32 353.99,36.72" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="286.14,45.50 283.86,48.06 281.63,50.79 279.47,53.70 277.39,56.77 275.40,59.98 273.52,63.31 271.76,66.73 270.12,70.23 268.62,73.79 270.94,75.14 273.40,76.61 276.00,78.18 278.71,79.86 281.52,81.62 284.42,83.46 287.38,85.36 290.39,87.32 293.43,89.32 296.85,86.97 300.38,84.66 304.00,82.39 307.68,80.19 311.40,78.07 315.15,76.05 318.89,74.13 322.61,72.32 326.28,70.64 325.78,67.20 325.28,63.81 324.77,60.51 324.26,57.31 323.75,54.24 323.24,51.31 322.74,48.55 322.25,45.96 321.77,43.56 317.75,43.15 313.69,42.88 309.61,42.78 305.54,42.84 301.50,43.06 297.51,43.44 293.61,43.98 289.81,44.67" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="243.81,133.27 245.93,135.11 248.24,136.94 250.73,138.77 253.38,140.57 256.20,142.33 259.15,144.04 262.22,145.70 265.38,147.29 268.62,148.80 270.94,146.57 273.40,144.25 276.00,141.86 278.71,139.41 281.52,136.92 284.42,134.40 287.38,131.87 290.39,129.34 293.43,126.83 293.17,122.68 292.98,118.46 292.84,114.20 292.78,109.93 292.78,105.68 292.84,101.47 292.98,97.32 293.17,93.27 293.43,89.32 290.39,87.32 287.38,85.36 284.42,83.46 281.52,81.62 278.71,79.86 276.00,78.18 273.40,76.61 270.94,75.14 268.62,73.79 265.38,75.86 262.22,78.06 259.15,80.37 256.20,82.78 253.38,85.27 250.73,87.83 248.24,90.44 245.93,93.09 243.81,95.76 243.15,99.75 242.65,103.85 242.30,108.02 242.13,112.25 242.13,116.50 242.30,120.76 242.65,124.99 243.15,129.16" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="387.47,81.21 384.80,81.81 381.98,82.50 379.01,83.28 375.90,84.13 372.69,85.07 369.38,86.08 366.01,87.15 362.58,88.29 359.13,89.47 359.40,93.41 359.62,97.47 359.76,101.62 359.83,105.83 359.83,110.08 359.76,114.35 359.62,118.61 359.40,122.82 359.13,126.98 362.58,128.70 366.01,130.43 369.38,132.15 372.69,133.87 375.90,135.56 379.01,137.22 381.98,138.84 384.80,140.40 387.47,141.90 389.94,138.90 392.31,135.83 394.58,132.69 396.71,129.51 398.69,126.30 400.52,123.09 402.18,119.89 403.67,116.73 404.98,113.62 403.67,109.93 402.18,106.21 400.52,102.48 398.69,98.77 396.71,95.09 394.58,91.48 392.31,87.95 389.94,84.52" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="326.28,145.66 325.78,149.62 325.28,153.59 324.77,157.53 324.26,161.41 323.75,165.23 323.24,168.94 322.74,172.53 322.25,175.97 321.77,179.26 324.92,181.41 328.11,183.47 331.33,185.42 334.56,187.24 337.77,188.94 340.96,190.48 344.08,191.88 347.14,193.11 350.11,194.19 353.99,192.69 357.88,191.03 361.73,189.21 365.53,187.23 369.26,185.11 372.88,182.87 376.39,180.50 379.75,178.05 382.96,175.51 383.94,172.19 384.81,168.72 385.57,165.11 386.20,161.39 386.72,157.58 387.10,153.70 387.35,149.78 387.47,145.84 387.47,141.90 384.80,140.40 381.98,138.84 379.01,137.22 375.90,135.56 372.69,133.87 369.38,132.15 366.01,130.43 362.58,128.70 359.13,126.98 355.72,129.12 352.21,131.27 348.61,133.43 344.93,135.57 341.21,137.69 337.46,139.77 333.70,141.80 329.97,143.76" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><polygon points="293.43,126.83 290.39,129.34 287.38,131.87 284.42,134.40 281.52,136.92 278.71,139.41 276.00,141.86 273.40,144.25 270.94,146.57 268.62,148.80 270.12,152.66 271.76,156.51 273.52,160.32 275.40,164.08 277.39,167.75 279.47,171.32 281.63,174.77 283.86,178.07 286.14,181.21 289.81,181.48 293.61,181.64 297.51,181.67 301.50,181.57 305.54,181.35 309.61,181.01 313.69,180.54 317.75,179.96 321.77,179.26 322.25,175.97 322.74,172.53 323.24,168.94 323.75,165.23 324.26,161.41 324.77,157.53 325.28,153.59 325.78,149.62 326.28,145.66 322.61,143.75 318.89,141.77 315.15,139.72 311.40,137.63 307.68,135.49 304.00,133.33 300.38,131.16 296.85,128.99" fill="#162f32" stroke="#365652" stroke-width="1.1"/><polygon points="359.13,126.98 359.40,122.82 359.62,118.61 359.76,114.35 359.83,110.08 359.83,105.83 359.76,101.62 359.62,97.47 359.40,93.41 359.13,89.47 355.72,87.10 352.21,84.77 348.61,82.49 344.93,80.27 341.21,78.14 337.46,76.10 333.70,74.16 329.97,72.34 326.28,70.64 322.61,72.32 318.89,74.13 315.15,76.05 311.40,78.07 307.68,80.19 304.00,82.39 300.38,84.66 296.85,86.97 293.43,89.32 293.17,93.27 292.98,97.32 292.84,101.47 292.78,105.68 292.78,109.93 292.84,114.20 292.98,118.46 293.17,122.68 293.43,126.83 296.85,128.99 300.38,131.16 304.00,133.33 307.68,135.49 311.40,137.63 315.15,139.72 318.89,141.77 322.61,143.75 326.28,145.66 329.97,143.76 333.70,141.80 337.46,139.77 341.21,137.69 344.93,135.57 348.61,133.43 352.21,131.27 355.72,129.12" fill="#d3e1d5" stroke="#365652" stroke-width="1.1"/><circle cx="325" cy="121" r="94" fill="url(#ballTone)"/><circle cx="325" cy="121" r="94" fill="url(#ink)" opacity=".43"/><path d="M140 209Q265 213 442 84" stroke="#70deb0" fill="none" stroke-width="2"/><g stroke="#9edbbf" stroke-width="1.5"><path d="M147 47v9m-4.5-4.5h9M477 181v9m-4.5-4.5h9"/></g></svg><div class="hero-copy"><div class="eyebrow"><i></i>Football draft simulator</div><h1>Squad Showdown</h1><p>Build two starting XIs. Call the winner.</p><div class="facts"><span><i data-icon="globe"></i>32 nations</span><span><i data-icon="shirt"></i>509 players</span><span><i data-icon="layers"></i>22 picks</span></div></div></section>
+<ol class="steps" id="steps" aria-label="Match progress"></ol>
+<section id="stage" class="stage" aria-label="Match controls"></section>
+<div id="legend" class="legend" hidden><span><i class="dot" style="background:#88eab0"></i>Primary · full rating</span><span><i class="dot" style="background:#ffd469"></i>Secondary · −4</span><span><i class="dot" style="background:#ff9294"></i>Out of position · −10 to −35</span></div>
+<section class="teams" id="teams" aria-label="Squad pitches"></section>
+<section class="report" id="report" hidden></section>
+<footer class="footnote"><span><i data-icon="lock"></i><span id="foot-msg">Player ratings stay hidden until full time.</span></span><span>Touchline / Draft room</span></footer>
+</main><div id="announce" class="sr-only" role="status"></div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"></div></dialog>
+<script>
+'use strict';
+// Custom gameplay ratings for current and former internationals.
+const PLAYERS = [
+  {"name": "Mike Maignan", "nation": "France", "primary": "GK", "secondary": [], "rating": 89},
+  {"name": "Brice Samba", "nation": "France", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "Theo Hernández", "nation": "France", "primary": "LB", "secondary": ["LW"], "rating": 87},
+  {"name": "Lucas Hernández", "nation": "France", "primary": "LB", "secondary": ["CB"], "rating": 84},
+  {"name": "William Saliba", "nation": "France", "primary": "CB", "secondary": [], "rating": 90},
+  {"name": "Ibrahima Konaté", "nation": "France", "primary": "CB", "secondary": [], "rating": 86},
+  {"name": "Dayot Upamecano", "nation": "France", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Jules Koundé", "nation": "France", "primary": "RB", "secondary": ["CB", "RM"], "rating": 88},
+  {"name": "Benjamin Pavard", "nation": "France", "primary": "RB", "secondary": ["CB"], "rating": 84},
+  {"name": "Aurélien Tchouaméni", "nation": "France", "primary": "CDM", "secondary": ["CB", "CM"], "rating": 87},
+  {"name": "N'Golo Kanté", "nation": "France", "primary": "CDM", "secondary": ["CM"], "rating": 85},
+  {"name": "Eduardo Camavinga", "nation": "France", "primary": "CM", "secondary": ["CDM", "LB"], "rating": 87},
+  {"name": "Adrien Rabiot", "nation": "France", "primary": "CM", "secondary": ["CDM"], "rating": 84},
+  {"name": "Warren Zaïre-Emery", "nation": "France", "primary": "CM", "secondary": ["CDM"], "rating": 83},
+  {"name": "Antoine Griezmann", "nation": "France", "primary": "CAM", "secondary": ["ST", "RW"], "rating": 89},
+  {"name": "Michael Olise", "nation": "France", "primary": "RW", "secondary": ["CAM"], "rating": 89},
+  {"name": "Désiré Doué", "nation": "France", "primary": "RW", "secondary": ["LW", "CAM"], "rating": 86},
+  {"name": "Kingsley Coman", "nation": "France", "primary": "LW", "secondary": ["RW", "LM"], "rating": 85},
+  {"name": "Bradley Barcola", "nation": "France", "primary": "LW", "secondary": ["RW"], "rating": 86},
+  {"name": "Kylian Mbappé", "nation": "France", "primary": "LW", "secondary": ["ST"], "rating": 92},
+  {"name": "Ousmane Dembélé", "nation": "France", "primary": "ST", "secondary": ["RW", "LW"], "rating": 91},
+  {"name": "Marcus Thuram", "nation": "France", "primary": "ST", "secondary": ["LW"], "rating": 86},
+  {"name": "Olivier Giroud", "nation": "France", "primary": "ST", "secondary": [], "rating": 84},
+  {"name": "Nabil Fekir", "nation": "France", "primary": "CAM", "secondary": ["RW"], "rating": 83},
+  {"name": "Alisson", "nation": "Brazil", "primary": "GK", "secondary": [], "rating": 90},
+  {"name": "Ederson", "nation": "Brazil", "primary": "GK", "secondary": [], "rating": 88},
+  {"name": "Alex Sandro", "nation": "Brazil", "primary": "LB", "secondary": ["CB"], "rating": 80},
+  {"name": "Renan Lodi", "nation": "Brazil", "primary": "LB", "secondary": [], "rating": 80},
+  {"name": "Marquinhos", "nation": "Brazil", "primary": "CB", "secondary": ["CDM"], "rating": 87},
+  {"name": "Gabriel Magalhães", "nation": "Brazil", "primary": "CB", "secondary": [], "rating": 89},
+  {"name": "Éder Militão", "nation": "Brazil", "primary": "CB", "secondary": ["RB"], "rating": 87},
+  {"name": "Danilo", "nation": "Brazil", "primary": "RB", "secondary": ["CB"], "rating": 81},
+  {"name": "Vanderson", "nation": "Brazil", "primary": "RB", "secondary": [], "rating": 80},
+  {"name": "Casemiro", "nation": "Brazil", "primary": "CDM", "secondary": ["CM"], "rating": 85},
+  {"name": "Fabinho", "nation": "Brazil", "primary": "CDM", "secondary": ["CB"], "rating": 83},
+  {"name": "Bruno Guimarães", "nation": "Brazil", "primary": "CM", "secondary": ["CDM"], "rating": 88},
+  {"name": "Douglas Luiz", "nation": "Brazil", "primary": "CM", "secondary": ["CDM"], "rating": 84},
+  {"name": "Joelinton", "nation": "Brazil", "primary": "CM", "secondary": ["ST"], "rating": 84},
+  {"name": "Lucas Paquetá", "nation": "Brazil", "primary": "CAM", "secondary": ["CM"], "rating": 85},
+  {"name": "Philippe Coutinho", "nation": "Brazil", "primary": "CAM", "secondary": ["LW"], "rating": 83},
+  {"name": "Neymar", "nation": "Brazil", "primary": "CAM", "secondary": ["LW", "ST", "LM"], "rating": 89},
+  {"name": "Vinícius Júnior", "nation": "Brazil", "primary": "LW", "secondary": ["ST"], "rating": 91},
+  {"name": "Gabriel Martinelli", "nation": "Brazil", "primary": "LW", "secondary": ["RW"], "rating": 84},
+  {"name": "Raphinha", "nation": "Brazil", "primary": "RW", "secondary": ["LW", "RM"], "rating": 91},
+  {"name": "Rodrygo", "nation": "Brazil", "primary": "RW", "secondary": ["ST", "LW"], "rating": 88},
+  {"name": "Richarlison", "nation": "Brazil", "primary": "ST", "secondary": ["LW"], "rating": 82},
+  {"name": "Gabriel Jesus", "nation": "Brazil", "primary": "ST", "secondary": ["RW"], "rating": 83},
+  {"name": "Matheus Cunha", "nation": "Brazil", "primary": "ST", "secondary": ["CAM"], "rating": 86},
+  {"name": "Emiliano Martínez", "nation": "Argentina", "primary": "GK", "secondary": [], "rating": 89},
+  {"name": "Gerónimo Rulli", "nation": "Argentina", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "Nicolás Tagliafico", "nation": "Argentina", "primary": "LB", "secondary": [], "rating": 83},
+  {"name": "Marcos Acuña", "nation": "Argentina", "primary": "LB", "secondary": ["LW"], "rating": 82},
+  {"name": "Cristian Romero", "nation": "Argentina", "primary": "CB", "secondary": [], "rating": 88},
+  {"name": "Lisandro Martínez", "nation": "Argentina", "primary": "CB", "secondary": ["LB"], "rating": 86},
+  {"name": "Nicolás Otamendi", "nation": "Argentina", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Nahuel Molina", "nation": "Argentina", "primary": "RB", "secondary": [], "rating": 83},
+  {"name": "Gonzalo Montiel", "nation": "Argentina", "primary": "RB", "secondary": [], "rating": 80},
+  {"name": "Leandro Paredes", "nation": "Argentina", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Guido Rodríguez", "nation": "Argentina", "primary": "CDM", "secondary": [], "rating": 81},
+  {"name": "Enzo Fernández", "nation": "Argentina", "primary": "CM", "secondary": ["CDM"], "rating": 87},
+  {"name": "Rodrigo De Paul", "nation": "Argentina", "primary": "CM", "secondary": [], "rating": 86},
+  {"name": "Alexis Mac Allister", "nation": "Argentina", "primary": "CM", "secondary": ["CDM", "CAM"], "rating": 88},
+  {"name": "Giovani Lo Celso", "nation": "Argentina", "primary": "CAM", "secondary": ["CM"], "rating": 83},
+  {"name": "Paulo Dybala", "nation": "Argentina", "primary": "CAM", "secondary": ["ST", "RW"], "rating": 87},
+  {"name": "Alejandro Garnacho", "nation": "Argentina", "primary": "LW", "secondary": ["RW"], "rating": 82},
+  {"name": "Nicolás González", "nation": "Argentina", "primary": "LW", "secondary": ["RW", "LM"], "rating": 83},
+  {"name": "Ángel Di María", "nation": "Argentina", "primary": "RW", "secondary": ["LW", "CAM", "RM"], "rating": 86},
+  {"name": "Lionel Messi", "nation": "Argentina", "primary": "RW", "secondary": ["CAM", "ST"], "rating": 92},
+  {"name": "Julián Álvarez", "nation": "Argentina", "primary": "ST", "secondary": ["CAM"], "rating": 90},
+  {"name": "Lautaro Martínez", "nation": "Argentina", "primary": "ST", "secondary": [], "rating": 90},
+  {"name": "Ángel Correa", "nation": "Argentina", "primary": "ST", "secondary": ["RW"], "rating": 83},
+  {"name": "Jordan Pickford", "nation": "England", "primary": "GK", "secondary": [], "rating": 85},
+  {"name": "Dean Henderson", "nation": "England", "primary": "GK", "secondary": [], "rating": 83},
+  {"name": "Luke Shaw", "nation": "England", "primary": "LB", "secondary": ["CB"], "rating": 84},
+  {"name": "Ben Chilwell", "nation": "England", "primary": "LB", "secondary": [], "rating": 80},
+  {"name": "John Stones", "nation": "England", "primary": "CB", "secondary": ["CDM"], "rating": 87},
+  {"name": "Marc Guéhi", "nation": "England", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Harry Maguire", "nation": "England", "primary": "CB", "secondary": [], "rating": 82},
+  {"name": "Trent Alexander-Arnold", "nation": "England", "primary": "RB", "secondary": ["CM"], "rating": 87},
+  {"name": "Reece James", "nation": "England", "primary": "RB", "secondary": [], "rating": 85},
+  {"name": "Kyle Walker", "nation": "England", "primary": "RB", "secondary": ["CB"], "rating": 83},
+  {"name": "Declan Rice", "nation": "England", "primary": "CDM", "secondary": ["CM"], "rating": 90},
+  {"name": "Adam Wharton", "nation": "England", "primary": "CDM", "secondary": ["CM"], "rating": 82},
+  {"name": "Kobbie Mainoo", "nation": "England", "primary": "CM", "secondary": ["CDM"], "rating": 81},
+  {"name": "Jordan Henderson", "nation": "England", "primary": "CM", "secondary": ["CDM"], "rating": 80},
+  {"name": "Jude Bellingham", "nation": "England", "primary": "CAM", "secondary": ["CM"], "rating": 91},
+  {"name": "Cole Palmer", "nation": "England", "primary": "CAM", "secondary": ["RW"], "rating": 90},
+  {"name": "Phil Foden", "nation": "England", "primary": "RW", "secondary": ["CAM", "LW", "RM"], "rating": 88},
+  {"name": "Bukayo Saka", "nation": "England", "primary": "RW", "secondary": ["RM"], "rating": 91},
+  {"name": "Anthony Gordon", "nation": "England", "primary": "LW", "secondary": ["RW", "LM"], "rating": 85},
+  {"name": "Marcus Rashford", "nation": "England", "primary": "LW", "secondary": ["ST", "LM"], "rating": 85},
+  {"name": "Eberechi Eze", "nation": "England", "primary": "CAM", "secondary": ["LW"], "rating": 86},
+  {"name": "Harry Kane", "nation": "England", "primary": "ST", "secondary": [], "rating": 92},
+  {"name": "Ollie Watkins", "nation": "England", "primary": "ST", "secondary": [], "rating": 86},
+  {"name": "Ivan Toney", "nation": "England", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Unai Simón", "nation": "Spain", "primary": "GK", "secondary": [], "rating": 86},
+  {"name": "David Raya", "nation": "Spain", "primary": "GK", "secondary": [], "rating": 88},
+  {"name": "Alejandro Grimaldo", "nation": "Spain", "primary": "LB", "secondary": ["LW", "LM"], "rating": 86},
+  {"name": "Marc Cucurella", "nation": "Spain", "primary": "LB", "secondary": ["CB"], "rating": 86},
+  {"name": "Aymeric Laporte", "nation": "Spain", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Pau Torres", "nation": "Spain", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Robin Le Normand", "nation": "Spain", "primary": "CB", "secondary": [], "rating": 84},
+  {"name": "Pau Cubarsí", "nation": "Spain", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Dani Carvajal", "nation": "Spain", "primary": "RB", "secondary": [], "rating": 86},
+  {"name": "Pedro Porro", "nation": "Spain", "primary": "RB", "secondary": ["RM"], "rating": 85},
+  {"name": "Rodri", "nation": "Spain", "primary": "CDM", "secondary": ["CM"], "rating": 92},
+  {"name": "Martín Zubimendi", "nation": "Spain", "primary": "CDM", "secondary": ["CM"], "rating": 86},
+  {"name": "Pedri", "nation": "Spain", "primary": "CM", "secondary": ["CAM"], "rating": 91},
+  {"name": "Gavi", "nation": "Spain", "primary": "CM", "secondary": ["CAM"], "rating": 85},
+  {"name": "Fabián Ruiz", "nation": "Spain", "primary": "CM", "secondary": ["CDM"], "rating": 87},
+  {"name": "Dani Olmo", "nation": "Spain", "primary": "CAM", "secondary": ["LW"], "rating": 87},
+  {"name": "Isco", "nation": "Spain", "primary": "CAM", "secondary": ["CM"], "rating": 86},
+  {"name": "Nico Williams", "nation": "Spain", "primary": "LW", "secondary": ["RW", "LM"], "rating": 87},
+  {"name": "Mikel Oyarzabal", "nation": "Spain", "primary": "ST", "secondary": ["LW"], "rating": 85},
+  {"name": "Lamine Yamal", "nation": "Spain", "primary": "RW", "secondary": [], "rating": 92},
+  {"name": "Ferran Torres", "nation": "Spain", "primary": "RW", "secondary": ["ST", "LW"], "rating": 84},
+  {"name": "Álvaro Morata", "nation": "Spain", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Samu Aghehowa", "nation": "Spain", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Bryan Gil", "nation": "Spain", "primary": "LW", "secondary": ["RW"], "rating": 79},
+  {"name": "Manuel Neuer", "nation": "Germany", "primary": "GK", "secondary": [], "rating": 88},
+  {"name": "Marc-André ter Stegen", "nation": "Germany", "primary": "GK", "secondary": [], "rating": 87},
+  {"name": "David Raum", "nation": "Germany", "primary": "LB", "secondary": [], "rating": 82},
+  {"name": "Maximilian Mittelstädt", "nation": "Germany", "primary": "LB", "secondary": [], "rating": 83},
+  {"name": "Antonio Rüdiger", "nation": "Germany", "primary": "CB", "secondary": [], "rating": 88},
+  {"name": "Jonathan Tah", "nation": "Germany", "primary": "CB", "secondary": [], "rating": 87},
+  {"name": "Nico Schlotterbeck", "nation": "Germany", "primary": "CB", "secondary": [], "rating": 87},
+  {"name": "Joshua Kimmich", "nation": "Germany", "primary": "CDM", "secondary": ["RB", "CM"], "rating": 90},
+  {"name": "Benjamin Henrichs", "nation": "Germany", "primary": "RB", "secondary": ["LB"], "rating": 81},
+  {"name": "Maximilian Beier", "nation": "Germany", "primary": "ST", "secondary": ["LW"], "rating": 80},
+  {"name": "Pascal Groß", "nation": "Germany", "primary": "CM", "secondary": ["CDM", "RB"], "rating": 83},
+  {"name": "Robert Andrich", "nation": "Germany", "primary": "CDM", "secondary": ["CM"], "rating": 82},
+  {"name": "Toni Kroos", "nation": "Germany", "primary": "CM", "secondary": ["CDM"], "rating": 90},
+  {"name": "Leon Goretzka", "nation": "Germany", "primary": "CM", "secondary": ["CDM"], "rating": 84},
+  {"name": "İlkay Gündoğan", "nation": "Germany", "primary": "CM", "secondary": ["CAM", "LM"], "rating": 85},
+  {"name": "Jamal Musiala", "nation": "Germany", "primary": "CAM", "secondary": ["LW"], "rating": 91},
+  {"name": "Florian Wirtz", "nation": "Germany", "primary": "CAM", "secondary": ["LW"], "rating": 91},
+  {"name": "Leroy Sané", "nation": "Germany", "primary": "RW", "secondary": ["LW", "RM"], "rating": 85},
+  {"name": "Serge Gnabry", "nation": "Germany", "primary": "RW", "secondary": ["LW", "ST", "RM"], "rating": 84},
+  {"name": "Karim Adeyemi", "nation": "Germany", "primary": "LW", "secondary": ["ST"], "rating": 83},
+  {"name": "Chris Führich", "nation": "Germany", "primary": "LW", "secondary": ["LM"], "rating": 81},
+  {"name": "Kai Havertz", "nation": "Germany", "primary": "ST", "secondary": ["CAM"], "rating": 86},
+  {"name": "Niclas Füllkrug", "nation": "Germany", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Waldemar Anton", "nation": "Germany", "primary": "CB", "secondary": ["RB"], "rating": 83},
+  {"name": "Lukas Klostermann", "nation": "Germany", "primary": "RB", "secondary": ["CB"], "rating": 80},
+  {"name": "Diogo Costa", "nation": "Portugal", "primary": "GK", "secondary": [], "rating": 87},
+  {"name": "Rui Patrício", "nation": "Portugal", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "Nuno Mendes", "nation": "Portugal", "primary": "LB", "secondary": ["LM"], "rating": 90},
+  {"name": "Raphaël Guerreiro", "nation": "Portugal", "primary": "LB", "secondary": ["CM"], "rating": 83},
+  {"name": "Rúben Dias", "nation": "Portugal", "primary": "CB", "secondary": [], "rating": 89},
+  {"name": "Pepe", "nation": "Portugal", "primary": "CB", "secondary": [], "rating": 86},
+  {"name": "Gonçalo Inácio", "nation": "Portugal", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "António Silva", "nation": "Portugal", "primary": "CB", "secondary": [], "rating": 82},
+  {"name": "João Cancelo", "nation": "Portugal", "primary": "RB", "secondary": ["LB", "LM"], "rating": 85},
+  {"name": "Diogo Dalot", "nation": "Portugal", "primary": "RB", "secondary": ["LB"], "rating": 84},
+  {"name": "João Palhinha", "nation": "Portugal", "primary": "CDM", "secondary": [], "rating": 85},
+  {"name": "Danilo Pereira", "nation": "Portugal", "primary": "CDM", "secondary": ["CB"], "rating": 81},
+  {"name": "Vitinha", "nation": "Portugal", "primary": "CM", "secondary": ["CDM"], "rating": 91},
+  {"name": "João Neves", "nation": "Portugal", "primary": "CM", "secondary": ["CDM"], "rating": 88},
+  {"name": "Rúben Neves", "nation": "Portugal", "primary": "CM", "secondary": ["CDM"], "rating": 84},
+  {"name": "Bruno Fernandes", "nation": "Portugal", "primary": "CAM", "secondary": ["CM", "RM"], "rating": 90},
+  {"name": "Bernardo Silva", "nation": "Portugal", "primary": "CAM", "secondary": ["RW", "CM"], "rating": 89},
+  {"name": "Rafael Leão", "nation": "Portugal", "primary": "LW", "secondary": ["ST"], "rating": 88},
+  {"name": "João Félix", "nation": "Portugal", "primary": "LW", "secondary": ["CAM", "ST", "LM"], "rating": 82},
+  {"name": "Pedro Neto", "nation": "Portugal", "primary": "RW", "secondary": ["LW", "RM"], "rating": 85},
+  {"name": "Francisco Conceição", "nation": "Portugal", "primary": "RW", "secondary": ["RM"], "rating": 83},
+  {"name": "Cristiano Ronaldo", "nation": "Portugal", "primary": "ST", "secondary": ["LW"], "rating": 90},
+  {"name": "Gonçalo Ramos", "nation": "Portugal", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Bart Verbruggen", "nation": "Netherlands", "primary": "GK", "secondary": [], "rating": 84},
+  {"name": "Mark Flekken", "nation": "Netherlands", "primary": "GK", "secondary": [], "rating": 81},
+  {"name": "Nathan Aké", "nation": "Netherlands", "primary": "LB", "secondary": ["CB"], "rating": 86},
+  {"name": "Ian Maatsen", "nation": "Netherlands", "primary": "LB", "secondary": [], "rating": 82},
+  {"name": "Virgil van Dijk", "nation": "Netherlands", "primary": "CB", "secondary": [], "rating": 91},
+  {"name": "Matthijs de Ligt", "nation": "Netherlands", "primary": "CB", "secondary": [], "rating": 86},
+  {"name": "Stefan de Vrij", "nation": "Netherlands", "primary": "CB", "secondary": [], "rating": 84},
+  {"name": "Micky van de Ven", "nation": "Netherlands", "primary": "CB", "secondary": ["LB"], "rating": 87},
+  {"name": "Denzel Dumfries", "nation": "Netherlands", "primary": "RB", "secondary": ["RM"], "rating": 87},
+  {"name": "Jeremie Frimpong", "nation": "Netherlands", "primary": "RB", "secondary": ["RW", "RM"], "rating": 86},
+  {"name": "Jerdy Schouten", "nation": "Netherlands", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Mats Wieffer", "nation": "Netherlands", "primary": "CDM", "secondary": ["CM"], "rating": 81},
+  {"name": "Frenkie de Jong", "nation": "Netherlands", "primary": "CM", "secondary": ["CDM"], "rating": 89},
+  {"name": "Tijjani Reijnders", "nation": "Netherlands", "primary": "CM", "secondary": ["CAM"], "rating": 88},
+  {"name": "Ryan Gravenberch", "nation": "Netherlands", "primary": "CDM", "secondary": ["CM"], "rating": 88},
+  {"name": "Xavi Simons", "nation": "Netherlands", "primary": "CAM", "secondary": ["LW", "RW"], "rating": 86},
+  {"name": "Teun Koopmeiners", "nation": "Netherlands", "primary": "CM", "secondary": ["CAM", "CDM"], "rating": 85},
+  {"name": "Cody Gakpo", "nation": "Netherlands", "primary": "LW", "secondary": ["ST", "LM"], "rating": 87},
+  {"name": "Noa Lang", "nation": "Netherlands", "primary": "LW", "secondary": ["RW"], "rating": 82},
+  {"name": "Donyell Malen", "nation": "Netherlands", "primary": "RW", "secondary": ["ST"], "rating": 83},
+  {"name": "Steven Bergwijn", "nation": "Netherlands", "primary": "RW", "secondary": ["LW"], "rating": 81},
+  {"name": "Memphis Depay", "nation": "Netherlands", "primary": "ST", "secondary": ["LW", "CAM"], "rating": 84},
+  {"name": "Wout Weghorst", "nation": "Netherlands", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Brian Brobbey", "nation": "Netherlands", "primary": "ST", "secondary": [], "rating": 81},
+  {"name": "Calvin Stengs", "nation": "Netherlands", "primary": "CAM", "secondary": ["RW"], "rating": 80},
+  {"name": "Gianluigi Donnarumma", "nation": "Italy", "primary": "GK", "secondary": [], "rating": 91},
+  {"name": "Guglielmo Vicario", "nation": "Italy", "primary": "GK", "secondary": [], "rating": 85},
+  {"name": "Federico Dimarco", "nation": "Italy", "primary": "LB", "secondary": ["LW", "LM"], "rating": 88},
+  {"name": "Leonardo Spinazzola", "nation": "Italy", "primary": "LB", "secondary": [], "rating": 82},
+  {"name": "Alessandro Bastoni", "nation": "Italy", "primary": "CB", "secondary": [], "rating": 90},
+  {"name": "Riccardo Calafiori", "nation": "Italy", "primary": "CB", "secondary": ["LB"], "rating": 85},
+  {"name": "Gianluca Mancini", "nation": "Italy", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Giovanni Di Lorenzo", "nation": "Italy", "primary": "RB", "secondary": ["CB"], "rating": 85},
+  {"name": "Andrea Cambiaso", "nation": "Italy", "primary": "RB", "secondary": ["LB"], "rating": 84},
+  {"name": "Manuel Locatelli", "nation": "Italy", "primary": "CDM", "secondary": ["CM"], "rating": 84},
+  {"name": "Jorginho", "nation": "Italy", "primary": "CDM", "secondary": ["CM"], "rating": 84},
+  {"name": "Nicolò Barella", "nation": "Italy", "primary": "CM", "secondary": [], "rating": 89},
+  {"name": "Sandro Tonali", "nation": "Italy", "primary": "CM", "secondary": ["CDM"], "rating": 88},
+  {"name": "Davide Frattesi", "nation": "Italy", "primary": "CM", "secondary": [], "rating": 83},
+  {"name": "Lorenzo Pellegrini", "nation": "Italy", "primary": "CAM", "secondary": ["CM"], "rating": 83},
+  {"name": "Giacomo Raspadori", "nation": "Italy", "primary": "CAM", "secondary": ["ST"], "rating": 82},
+  {"name": "Federico Chiesa", "nation": "Italy", "primary": "RW", "secondary": ["LW", "RM"], "rating": 84},
+  {"name": "Matteo Politano", "nation": "Italy", "primary": "RW", "secondary": ["RM"], "rating": 84},
+  {"name": "Mattia Zaccagni", "nation": "Italy", "primary": "LW", "secondary": [], "rating": 84},
+  {"name": "Stephan El Shaarawy", "nation": "Italy", "primary": "LW", "secondary": ["RW"], "rating": 81},
+  {"name": "Moise Kean", "nation": "Italy", "primary": "ST", "secondary": [], "rating": 85},
+  {"name": "Mateo Retegui", "nation": "Italy", "primary": "ST", "secondary": [], "rating": 86},
+  {"name": "Gianluca Scamacca", "nation": "Italy", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Thibaut Courtois", "nation": "Belgium", "primary": "GK", "secondary": [], "rating": 91},
+  {"name": "Koen Casteels", "nation": "Belgium", "primary": "GK", "secondary": [], "rating": 84},
+  {"name": "Arthur Theate", "nation": "Belgium", "primary": "LB", "secondary": ["CB"], "rating": 82},
+  {"name": "Jan Vertonghen", "nation": "Belgium", "primary": "CB", "secondary": ["LB"], "rating": 84},
+  {"name": "Timothy Castagne", "nation": "Belgium", "primary": "RB", "secondary": ["LB"], "rating": 82},
+  {"name": "Axel Witsel", "nation": "Belgium", "primary": "CDM", "secondary": ["CB"], "rating": 83},
+  {"name": "Youri Tielemans", "nation": "Belgium", "primary": "CM", "secondary": ["CDM"], "rating": 86},
+  {"name": "Kevin De Bruyne", "nation": "Belgium", "primary": "CAM", "secondary": ["CM"], "rating": 90},
+  {"name": "Leandro Trossard", "nation": "Belgium", "primary": "LW", "secondary": ["ST", "LM"], "rating": 86},
+  {"name": "Jérémy Doku", "nation": "Belgium", "primary": "LW", "secondary": ["RW"], "rating": 86},
+  {"name": "Dodi Lukébakio", "nation": "Belgium", "primary": "RW", "secondary": ["RM"], "rating": 83},
+  {"name": "Romelu Lukaku", "nation": "Belgium", "primary": "ST", "secondary": [], "rating": 87},
+  {"name": "Loïs Openda", "nation": "Belgium", "primary": "ST", "secondary": [], "rating": 85},
+  {"name": "Dominik Livaković", "nation": "Croatia", "primary": "GK", "secondary": [], "rating": 83},
+  {"name": "Joško Gvardiol", "nation": "Croatia", "primary": "CB", "secondary": ["LB"], "rating": 89},
+  {"name": "Josip Šutalo", "nation": "Croatia", "primary": "CB", "secondary": [], "rating": 81},
+  {"name": "Borna Sosa", "nation": "Croatia", "primary": "LB", "secondary": [], "rating": 80},
+  {"name": "Josip Stanišić", "nation": "Croatia", "primary": "RB", "secondary": ["CB"], "rating": 82},
+  {"name": "Marcelo Brozović", "nation": "Croatia", "primary": "CDM", "secondary": ["CM"], "rating": 85},
+  {"name": "Luka Modrić", "nation": "Croatia", "primary": "CM", "secondary": ["CAM"], "rating": 89},
+  {"name": "Mateo Kovačić", "nation": "Croatia", "primary": "CM", "secondary": ["CDM"], "rating": 86},
+  {"name": "Mario Pašalić", "nation": "Croatia", "primary": "CAM", "secondary": ["CM"], "rating": 83},
+  {"name": "Ivan Perišić", "nation": "Croatia", "primary": "LW", "secondary": ["RW", "LB", "LM", "RM"], "rating": 85},
+  {"name": "Andrej Kramarić", "nation": "Croatia", "primary": "ST", "secondary": ["CAM"], "rating": 85},
+  {"name": "Ante Budimir", "nation": "Croatia", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Sergio Rochet", "nation": "Uruguay", "primary": "GK", "secondary": [], "rating": 81},
+  {"name": "Fernando Muslera", "nation": "Uruguay", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "José María Giménez", "nation": "Uruguay", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Ronald Araújo", "nation": "Uruguay", "primary": "CB", "secondary": ["RB"], "rating": 87},
+  {"name": "Mathías Olivera", "nation": "Uruguay", "primary": "LB", "secondary": [], "rating": 83},
+  {"name": "Nahitan Nández", "nation": "Uruguay", "primary": "RB", "secondary": ["CM", "RM"], "rating": 81},
+  {"name": "Manuel Ugarte", "nation": "Uruguay", "primary": "CDM", "secondary": ["CM"], "rating": 84},
+  {"name": "Federico Valverde", "nation": "Uruguay", "primary": "CM", "secondary": ["RM", "RB"], "rating": 91},
+  {"name": "Rodrigo Bentancur", "nation": "Uruguay", "primary": "CM", "secondary": ["CDM"], "rating": 84},
+  {"name": "Giorgian de Arrascaeta", "nation": "Uruguay", "primary": "CAM", "secondary": [], "rating": 85},
+  {"name": "Maximiliano Araújo", "nation": "Uruguay", "primary": "LW", "secondary": ["LB", "LM"], "rating": 81},
+  {"name": "Facundo Pellistri", "nation": "Uruguay", "primary": "RW", "secondary": [], "rating": 79},
+  {"name": "Darwin Núñez", "nation": "Uruguay", "primary": "ST", "secondary": ["LW"], "rating": 84},
+  {"name": "Luis Suárez", "nation": "Uruguay", "primary": "ST", "secondary": [], "rating": 88},
+  {"name": "Camilo Vargas", "nation": "Colombia", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "David Ospina", "nation": "Colombia", "primary": "GK", "secondary": [], "rating": 81},
+  {"name": "Johan Mojica", "nation": "Colombia", "primary": "LB", "secondary": [], "rating": 79},
+  {"name": "Davinson Sánchez", "nation": "Colombia", "primary": "CB", "secondary": [], "rating": 82},
+  {"name": "Jhon Lucumí", "nation": "Colombia", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Daniel Muñoz", "nation": "Colombia", "primary": "RB", "secondary": ["RM"], "rating": 84},
+  {"name": "Jefferson Lerma", "nation": "Colombia", "primary": "CDM", "secondary": ["CB"], "rating": 82},
+  {"name": "Richard Ríos", "nation": "Colombia", "primary": "CM", "secondary": ["CDM"], "rating": 83},
+  {"name": "James Rodríguez", "nation": "Colombia", "primary": "CAM", "secondary": ["RW"], "rating": 86},
+  {"name": "Luis Díaz", "nation": "Colombia", "primary": "LW", "secondary": ["ST", "LM"], "rating": 89},
+  {"name": "Jhon Arias", "nation": "Colombia", "primary": "RW", "secondary": ["CAM", "RM"], "rating": 83},
+  {"name": "Jhon Durán", "nation": "Colombia", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Rafael Santos Borré", "nation": "Colombia", "primary": "ST", "secondary": [], "rating": 81},
+  {"name": "Yassine Bounou", "nation": "Morocco", "primary": "GK", "secondary": [], "rating": 86},
+  {"name": "Noussair Mazraoui", "nation": "Morocco", "primary": "LB", "secondary": ["RB"], "rating": 85},
+  {"name": "Nayef Aguerd", "nation": "Morocco", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Romain Saïss", "nation": "Morocco", "primary": "CB", "secondary": ["CDM"], "rating": 81},
+  {"name": "Achraf Hakimi", "nation": "Morocco", "primary": "RB", "secondary": ["RM"], "rating": 91},
+  {"name": "Sofyan Amrabat", "nation": "Morocco", "primary": "CDM", "secondary": ["CM"], "rating": 82},
+  {"name": "Azzedine Ounahi", "nation": "Morocco", "primary": "CM", "secondary": ["CAM"], "rating": 80},
+  {"name": "Bilal El Khannouss", "nation": "Morocco", "primary": "CAM", "secondary": ["CM"], "rating": 81},
+  {"name": "Brahim Díaz", "nation": "Morocco", "primary": "CAM", "secondary": ["RW"], "rating": 86},
+  {"name": "Hakim Ziyech", "nation": "Morocco", "primary": "RW", "secondary": ["CAM"], "rating": 84},
+  {"name": "Sofiane Boufal", "nation": "Morocco", "primary": "LW", "secondary": [], "rating": 80},
+  {"name": "Youssef En-Nesyri", "nation": "Morocco", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Ayoub El Kaabi", "nation": "Morocco", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Zion Suzuki", "nation": "Japan", "primary": "GK", "secondary": [], "rating": 81},
+  {"name": "Yuto Nagatomo", "nation": "Japan", "primary": "LB", "secondary": ["RB"], "rating": 77},
+  {"name": "Ko Itakura", "nation": "Japan", "primary": "CB", "secondary": ["CDM"], "rating": 82},
+  {"name": "Takehiro Tomiyasu", "nation": "Japan", "primary": "RB", "secondary": ["CB", "LB"], "rating": 84},
+  {"name": "Hiroki Ito", "nation": "Japan", "primary": "CB", "secondary": ["LB"], "rating": 82},
+  {"name": "Wataru Endo", "nation": "Japan", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Hidemasa Morita", "nation": "Japan", "primary": "CM", "secondary": ["CDM"], "rating": 82},
+  {"name": "Daichi Kamada", "nation": "Japan", "primary": "CAM", "secondary": ["CM"], "rating": 82},
+  {"name": "Takumi Minamino", "nation": "Japan", "primary": "CAM", "secondary": ["LW"], "rating": 83},
+  {"name": "Kaoru Mitoma", "nation": "Japan", "primary": "LW", "secondary": ["LM"], "rating": 86},
+  {"name": "Takefusa Kubo", "nation": "Japan", "primary": "RW", "secondary": ["CAM", "RM"], "rating": 86},
+  {"name": "Daizen Maeda", "nation": "Japan", "primary": "ST", "secondary": ["LW"], "rating": 81},
+  {"name": "Ayase Ueda", "nation": "Japan", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Kim Seung-gyu", "nation": "South Korea", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "Jo Hyeon-woo", "nation": "South Korea", "primary": "GK", "secondary": [], "rating": 79},
+  {"name": "Kim Jin-su", "nation": "South Korea", "primary": "LB", "secondary": [], "rating": 77},
+  {"name": "Kim Min-jae", "nation": "South Korea", "primary": "CB", "secondary": [], "rating": 87},
+  {"name": "Kim Young-gwon", "nation": "South Korea", "primary": "CB", "secondary": [], "rating": 78},
+  {"name": "Seol Young-woo", "nation": "South Korea", "primary": "RB", "secondary": ["LB"], "rating": 79},
+  {"name": "Park Yong-woo", "nation": "South Korea", "primary": "CDM", "secondary": [], "rating": 77},
+  {"name": "Hwang In-beom", "nation": "South Korea", "primary": "CM", "secondary": ["CDM"], "rating": 82},
+  {"name": "Lee Jae-sung", "nation": "South Korea", "primary": "CAM", "secondary": ["CM"], "rating": 82},
+  {"name": "Lee Kang-in", "nation": "South Korea", "primary": "RW", "secondary": ["CAM", "RM"], "rating": 84},
+  {"name": "Son Heung-min", "nation": "South Korea", "primary": "LW", "secondary": ["ST", "LM"], "rating": 90},
+  {"name": "Hwang Hee-chan", "nation": "South Korea", "primary": "ST", "secondary": ["LW"], "rating": 82},
+  {"name": "Cho Gue-sung", "nation": "South Korea", "primary": "ST", "secondary": [], "rating": 78},
+  {"name": "Matt Turner", "nation": "USA", "primary": "GK", "secondary": [], "rating": 79},
+  {"name": "Antonee Robinson", "nation": "USA", "primary": "LB", "secondary": [], "rating": 85},
+  {"name": "Chris Richards", "nation": "USA", "primary": "CB", "secondary": [], "rating": 82},
+  {"name": "Tim Ream", "nation": "USA", "primary": "CB", "secondary": ["LB"], "rating": 78},
+  {"name": "Sergiño Dest", "nation": "USA", "primary": "RB", "secondary": ["LB"], "rating": 81},
+  {"name": "Tyler Adams", "nation": "USA", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Weston McKennie", "nation": "USA", "primary": "CM", "secondary": ["CDM", "RB"], "rating": 83},
+  {"name": "Yunus Musah", "nation": "USA", "primary": "CM", "secondary": ["CDM"], "rating": 80},
+  {"name": "Giovanni Reyna", "nation": "USA", "primary": "CAM", "secondary": ["RW"], "rating": 81},
+  {"name": "Christian Pulisic", "nation": "USA", "primary": "RW", "secondary": ["LW", "CAM"], "rating": 87},
+  {"name": "Timothy Weah", "nation": "USA", "primary": "RW", "secondary": ["RB", "RM"], "rating": 80},
+  {"name": "Folarin Balogun", "nation": "USA", "primary": "ST", "secondary": [], "rating": 81},
+  {"name": "Ricardo Pepi", "nation": "USA", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Kasper Schmeichel", "nation": "Denmark", "primary": "GK", "secondary": [], "rating": 83},
+  {"name": "Joakim Mæhle", "nation": "Denmark", "primary": "LB", "secondary": ["RB", "LM"], "rating": 82},
+  {"name": "Andreas Christensen", "nation": "Denmark", "primary": "CB", "secondary": ["CDM"], "rating": 85},
+  {"name": "Joachim Andersen", "nation": "Denmark", "primary": "CB", "secondary": [], "rating": 84},
+  {"name": "Rasmus Kristensen", "nation": "Denmark", "primary": "RB", "secondary": [], "rating": 80},
+  {"name": "Pierre-Emile Højbjerg", "nation": "Denmark", "primary": "CDM", "secondary": ["CM"], "rating": 84},
+  {"name": "Morten Hjulmand", "nation": "Denmark", "primary": "CDM", "secondary": ["CM"], "rating": 85},
+  {"name": "Christian Eriksen", "nation": "Denmark", "primary": "CAM", "secondary": ["CM"], "rating": 85},
+  {"name": "Mikkel Damsgaard", "nation": "Denmark", "primary": "CAM", "secondary": ["LW"], "rating": 83},
+  {"name": "Andreas Skov Olsen", "nation": "Denmark", "primary": "RW", "secondary": ["RM"], "rating": 81},
+  {"name": "Rasmus Højlund", "nation": "Denmark", "primary": "ST", "secondary": [], "rating": 83},
+  {"name": "Jonas Wind", "nation": "Denmark", "primary": "ST", "secondary": ["CAM"], "rating": 81},
+  {"name": "Yann Sommer", "nation": "Switzerland", "primary": "GK", "secondary": [], "rating": 88},
+  {"name": "Gregor Kobel", "nation": "Switzerland", "primary": "GK", "secondary": [], "rating": 89},
+  {"name": "Ricardo Rodríguez", "nation": "Switzerland", "primary": "LB", "secondary": ["CB"], "rating": 81},
+  {"name": "Manuel Akanji", "nation": "Switzerland", "primary": "CB", "secondary": ["RB"], "rating": 87},
+  {"name": "Fabian Schär", "nation": "Switzerland", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Silvan Widmer", "nation": "Switzerland", "primary": "RB", "secondary": ["RM"], "rating": 79},
+  {"name": "Granit Xhaka", "nation": "Switzerland", "primary": "CDM", "secondary": ["CM"], "rating": 88},
+  {"name": "Remo Freuler", "nation": "Switzerland", "primary": "CM", "secondary": ["CDM"], "rating": 83},
+  {"name": "Denis Zakaria", "nation": "Switzerland", "primary": "CDM", "secondary": ["CB"], "rating": 83},
+  {"name": "Xherdan Shaqiri", "nation": "Switzerland", "primary": "RW", "secondary": ["CAM"], "rating": 83},
+  {"name": "Dan Ndoye", "nation": "Switzerland", "primary": "LW", "secondary": ["RW"], "rating": 83},
+  {"name": "Breel Embolo", "nation": "Switzerland", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Ørjan Nyland", "nation": "Norway", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "David Møller Wolfe", "nation": "Norway", "primary": "LB", "secondary": [], "rating": 77},
+  {"name": "Kristoffer Ajer", "nation": "Norway", "primary": "CB", "secondary": ["RB"], "rating": 80},
+  {"name": "Leo Østigård", "nation": "Norway", "primary": "CB", "secondary": [], "rating": 79},
+  {"name": "Julian Ryerson", "nation": "Norway", "primary": "RB", "secondary": ["LB"], "rating": 84},
+  {"name": "Sander Berge", "nation": "Norway", "primary": "CDM", "secondary": ["CM"], "rating": 82},
+  {"name": "Fredrik Aursnes", "nation": "Norway", "primary": "CM", "secondary": ["LB", "RB"], "rating": 84},
+  {"name": "Martin Ødegaard", "nation": "Norway", "primary": "CAM", "secondary": ["CM"], "rating": 90},
+  {"name": "Antonio Nusa", "nation": "Norway", "primary": "LW", "secondary": ["RW"], "rating": 82},
+  {"name": "Oscar Bobb", "nation": "Norway", "primary": "RW", "secondary": ["CAM"], "rating": 80},
+  {"name": "Alexander Sørloth", "nation": "Norway", "primary": "ST", "secondary": [], "rating": 86},
+  {"name": "Erling Haaland", "nation": "Norway", "primary": "ST", "secondary": [], "rating": 93},
+  {"name": "Robin Olsen", "nation": "Sweden", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "Ludwig Augustinsson", "nation": "Sweden", "primary": "LB", "secondary": [], "rating": 78},
+  {"name": "Victor Lindelöf", "nation": "Sweden", "primary": "CB", "secondary": ["RB"], "rating": 82},
+  {"name": "Isak Hien", "nation": "Sweden", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Emil Krafth", "nation": "Sweden", "primary": "RB", "secondary": ["CB"], "rating": 77},
+  {"name": "Jesper Karlström", "nation": "Sweden", "primary": "CDM", "secondary": ["CM"], "rating": 78},
+  {"name": "Mattias Svanberg", "nation": "Sweden", "primary": "CM", "secondary": [], "rating": 80},
+  {"name": "Hugo Larsson", "nation": "Sweden", "primary": "CM", "secondary": ["CDM"], "rating": 82},
+  {"name": "Dejan Kulusevski", "nation": "Sweden", "primary": "RW", "secondary": ["CAM", "CM"], "rating": 87},
+  {"name": "Anthony Elanga", "nation": "Sweden", "primary": "RW", "secondary": ["LW", "RM"], "rating": 84},
+  {"name": "Emil Forsberg", "nation": "Sweden", "primary": "CAM", "secondary": ["LW", "LM"], "rating": 83},
+  {"name": "Alexander Isak", "nation": "Sweden", "primary": "ST", "secondary": [], "rating": 91},
+  {"name": "Viktor Gyökeres", "nation": "Sweden", "primary": "ST", "secondary": [], "rating": 89},
+  {"name": "Édouard Mendy", "nation": "Senegal", "primary": "GK", "secondary": [], "rating": 84},
+  {"name": "Ismail Jakobs", "nation": "Senegal", "primary": "LB", "secondary": [], "rating": 78},
+  {"name": "Kalidou Koulibaly", "nation": "Senegal", "primary": "CB", "secondary": [], "rating": 86},
+  {"name": "Moussa Niakhaté", "nation": "Senegal", "primary": "CB", "secondary": ["LB"], "rating": 81},
+  {"name": "Youssouf Sabaly", "nation": "Senegal", "primary": "RB", "secondary": ["LB"], "rating": 80},
+  {"name": "Idrissa Gueye", "nation": "Senegal", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Pape Matar Sarr", "nation": "Senegal", "primary": "CM", "secondary": ["CDM"], "rating": 83},
+  {"name": "Lamine Camara", "nation": "Senegal", "primary": "CM", "secondary": ["CDM"], "rating": 81},
+  {"name": "Iliman Ndiaye", "nation": "Senegal", "primary": "LW", "secondary": ["CAM", "LM"], "rating": 83},
+  {"name": "Ismaïla Sarr", "nation": "Senegal", "primary": "RW", "secondary": ["ST", "RM"], "rating": 83},
+  {"name": "Sadio Mané", "nation": "Senegal", "primary": "LW", "secondary": ["ST", "LM"], "rating": 87},
+  {"name": "Nicolas Jackson", "nation": "Senegal", "primary": "ST", "secondary": ["LW"], "rating": 84},
+  {"name": "Stanley Nwabali", "nation": "Nigeria", "primary": "GK", "secondary": [], "rating": 77},
+  {"name": "Zaidu Sanusi", "nation": "Nigeria", "primary": "LB", "secondary": [], "rating": 78},
+  {"name": "William Troost-Ekong", "nation": "Nigeria", "primary": "CB", "secondary": [], "rating": 79},
+  {"name": "Calvin Bassey", "nation": "Nigeria", "primary": "CB", "secondary": ["LB"], "rating": 83},
+  {"name": "Ola Aina", "nation": "Nigeria", "primary": "RB", "secondary": ["LB"], "rating": 84},
+  {"name": "Wilfred Ndidi", "nation": "Nigeria", "primary": "CDM", "secondary": ["CM"], "rating": 83},
+  {"name": "Frank Onyeka", "nation": "Nigeria", "primary": "CM", "secondary": ["CDM"], "rating": 79},
+  {"name": "Alex Iwobi", "nation": "Nigeria", "primary": "CAM", "secondary": ["LW", "CM", "RM"], "rating": 83},
+  {"name": "Samuel Chukwueze", "nation": "Nigeria", "primary": "RW", "secondary": [], "rating": 82},
+  {"name": "Ademola Lookman", "nation": "Nigeria", "primary": "LW", "secondary": ["ST"], "rating": 88},
+  {"name": "Victor Osimhen", "nation": "Nigeria", "primary": "ST", "secondary": [], "rating": 90},
+  {"name": "Victor Boniface", "nation": "Nigeria", "primary": "ST", "secondary": [], "rating": 85},
+  {"name": "Mohamed El Shenawy", "nation": "Egypt", "primary": "GK", "secondary": [], "rating": 80},
+  {"name": "Ahmed Hegazi", "nation": "Egypt", "primary": "CB", "secondary": [], "rating": 80},
+  {"name": "Mohamed Abdelmonem", "nation": "Egypt", "primary": "CB", "secondary": [], "rating": 79},
+  {"name": "Mohamed Hamdy", "nation": "Egypt", "primary": "LB", "secondary": [], "rating": 77},
+  {"name": "Mohamed Hany", "nation": "Egypt", "primary": "RB", "secondary": [], "rating": 77},
+  {"name": "Mohamed Elneny", "nation": "Egypt", "primary": "CDM", "secondary": ["CM"], "rating": 80},
+  {"name": "Hamdi Fathi", "nation": "Egypt", "primary": "CDM", "secondary": ["CM"], "rating": 78},
+  {"name": "Emam Ashour", "nation": "Egypt", "primary": "CM", "secondary": ["CAM"], "rating": 80},
+  {"name": "Abdallah El Said", "nation": "Egypt", "primary": "CAM", "secondary": [], "rating": 79},
+  {"name": "Trézéguet", "nation": "Egypt", "primary": "LW", "secondary": ["LM"], "rating": 81},
+  {"name": "Omar Marmoush", "nation": "Egypt", "primary": "ST", "secondary": ["LW"], "rating": 88},
+  {"name": "Mohamed Salah", "nation": "Egypt", "primary": "RW", "secondary": ["ST"], "rating": 92},
+  {"name": "Mostafa Mohamed", "nation": "Egypt", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Yahia Fofana", "nation": "Ivory Coast", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "Ghislain Konan", "nation": "Ivory Coast", "primary": "LB", "secondary": [], "rating": 78},
+  {"name": "Evan Ndicka", "nation": "Ivory Coast", "primary": "CB", "secondary": [], "rating": 84},
+  {"name": "Odilon Kossounou", "nation": "Ivory Coast", "primary": "CB", "secondary": ["RB"], "rating": 83},
+  {"name": "Serge Aurier", "nation": "Ivory Coast", "primary": "RB", "secondary": [], "rating": 80},
+  {"name": "Wilfried Singo", "nation": "Ivory Coast", "primary": "RB", "secondary": ["CB"], "rating": 84},
+  {"name": "Ibrahim Sangaré", "nation": "Ivory Coast", "primary": "CDM", "secondary": ["CM"], "rating": 81},
+  {"name": "Franck Kessié", "nation": "Ivory Coast", "primary": "CM", "secondary": ["CDM"], "rating": 85},
+  {"name": "Seko Fofana", "nation": "Ivory Coast", "primary": "CM", "secondary": [], "rating": 82},
+  {"name": "Simon Adingra", "nation": "Ivory Coast", "primary": "LW", "secondary": ["RW"], "rating": 81},
+  {"name": "Amad Diallo", "nation": "Ivory Coast", "primary": "RW", "secondary": ["CAM", "RM"], "rating": 84},
+  {"name": "Sébastien Haller", "nation": "Ivory Coast", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Karim Konaté", "nation": "Ivory Coast", "primary": "ST", "secondary": [], "rating": 79},
+  {"name": "Lawrence Ati-Zigi", "nation": "Ghana", "primary": "GK", "secondary": [], "rating": 77},
+  {"name": "Gideon Mensah", "nation": "Ghana", "primary": "LB", "secondary": [], "rating": 76},
+  {"name": "Alexander Djiku", "nation": "Ghana", "primary": "CB", "secondary": [], "rating": 80},
+  {"name": "Mohammed Salisu", "nation": "Ghana", "primary": "CB", "secondary": [], "rating": 80},
+  {"name": "Tariq Lamptey", "nation": "Ghana", "primary": "RB", "secondary": ["LB"], "rating": 79},
+  {"name": "Thomas Partey", "nation": "Ghana", "primary": "CDM", "secondary": ["CM"], "rating": 85},
+  {"name": "Salis Abdul Samed", "nation": "Ghana", "primary": "CDM", "secondary": [], "rating": 78},
+  {"name": "André Ayew", "nation": "Ghana", "primary": "CAM", "secondary": ["ST", "LW"], "rating": 80},
+  {"name": "Mohammed Kudus", "nation": "Ghana", "primary": "RW", "secondary": ["CAM"], "rating": 86},
+  {"name": "Antoine Semenyo", "nation": "Ghana", "primary": "LW", "secondary": ["RW", "ST", "LM"], "rating": 86},
+  {"name": "Iñaki Williams", "nation": "Ghana", "primary": "ST", "secondary": ["RW"], "rating": 85},
+  {"name": "Jordan Ayew", "nation": "Ghana", "primary": "ST", "secondary": ["LW"], "rating": 80},
+  {"name": "Guillermo Ochoa", "nation": "Mexico", "primary": "GK", "secondary": [], "rating": 81},
+  {"name": "Luis Malagón", "nation": "Mexico", "primary": "GK", "secondary": [], "rating": 80},
+  {"name": "Jesús Gallardo", "nation": "Mexico", "primary": "LB", "secondary": [], "rating": 79},
+  {"name": "César Montes", "nation": "Mexico", "primary": "CB", "secondary": [], "rating": 79},
+  {"name": "Johan Vásquez", "nation": "Mexico", "primary": "CB", "secondary": ["LB"], "rating": 82},
+  {"name": "Jorge Sánchez", "nation": "Mexico", "primary": "RB", "secondary": [], "rating": 77},
+  {"name": "Edson Álvarez", "nation": "Mexico", "primary": "CDM", "secondary": ["CB"], "rating": 84},
+  {"name": "Luis Chávez", "nation": "Mexico", "primary": "CM", "secondary": ["CDM"], "rating": 81},
+  {"name": "Orbelín Pineda", "nation": "Mexico", "primary": "CAM", "secondary": ["CM"], "rating": 81},
+  {"name": "Hirving Lozano", "nation": "Mexico", "primary": "LW", "secondary": ["RW", "LM"], "rating": 83},
+  {"name": "Uriel Antuna", "nation": "Mexico", "primary": "RW", "secondary": ["RM"], "rating": 78},
+  {"name": "Raúl Jiménez", "nation": "Mexico", "primary": "ST", "secondary": [], "rating": 84},
+  {"name": "Santiago Giménez", "nation": "Mexico", "primary": "ST", "secondary": [], "rating": 84},
+  {"name": "Wojciech Szczęsny", "nation": "Poland", "primary": "GK", "secondary": [], "rating": 86},
+  {"name": "Łukasz Skorupski", "nation": "Poland", "primary": "GK", "secondary": [], "rating": 83},
+  {"name": "Nicola Zalewski", "nation": "Poland", "primary": "LB", "secondary": ["LW", "LM"], "rating": 79},
+  {"name": "Jan Bednarek", "nation": "Poland", "primary": "CB", "secondary": [], "rating": 81},
+  {"name": "Jakub Kiwior", "nation": "Poland", "primary": "CB", "secondary": ["LB"], "rating": 81},
+  {"name": "Matty Cash", "nation": "Poland", "primary": "RB", "secondary": ["RM"], "rating": 82},
+  {"name": "Grzegorz Krychowiak", "nation": "Poland", "primary": "CDM", "secondary": ["CM"], "rating": 81},
+  {"name": "Jakub Moder", "nation": "Poland", "primary": "CM", "secondary": ["CDM"], "rating": 79},
+  {"name": "Piotr Zieliński", "nation": "Poland", "primary": "CAM", "secondary": ["CM"], "rating": 85},
+  {"name": "Jakub Kamiński", "nation": "Poland", "primary": "LW", "secondary": ["RW"], "rating": 78},
+  {"name": "Sebastian Szymański", "nation": "Poland", "primary": "CAM", "secondary": ["RW"], "rating": 82},
+  {"name": "Robert Lewandowski", "nation": "Poland", "primary": "ST", "secondary": [], "rating": 91},
+  {"name": "Krzysztof Piątek", "nation": "Poland", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Patrick Pentz", "nation": "Austria", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "David Alaba", "nation": "Austria", "primary": "CB", "secondary": ["LB", "CDM"], "rating": 87},
+  {"name": "Philipp Lienhart", "nation": "Austria", "primary": "CB", "secondary": [], "rating": 81},
+  {"name": "Stefan Posch", "nation": "Austria", "primary": "RB", "secondary": ["CB"], "rating": 80},
+  {"name": "Philipp Mwene", "nation": "Austria", "primary": "LB", "secondary": ["RB"], "rating": 78},
+  {"name": "Nicolas Seiwald", "nation": "Austria", "primary": "CDM", "secondary": ["CM"], "rating": 79},
+  {"name": "Konrad Laimer", "nation": "Austria", "primary": "CM", "secondary": ["CDM", "RB"], "rating": 85},
+  {"name": "Marcel Sabitzer", "nation": "Austria", "primary": "CM", "secondary": ["CAM"], "rating": 85},
+  {"name": "Christoph Baumgartner", "nation": "Austria", "primary": "CAM", "secondary": ["ST"], "rating": 81},
+  {"name": "Romano Schmid", "nation": "Austria", "primary": "CAM", "secondary": ["RW", "LM"], "rating": 81},
+  {"name": "Alexander Prass", "nation": "Austria", "primary": "LW", "secondary": ["LB", "LM"], "rating": 79},
+  {"name": "Marko Arnautović", "nation": "Austria", "primary": "ST", "secondary": [], "rating": 82},
+  {"name": "Michael Gregoritsch", "nation": "Austria", "primary": "ST", "secondary": [], "rating": 80},
+  {"name": "Predrag Rajković", "nation": "Serbia", "primary": "GK", "secondary": [], "rating": 82},
+  {"name": "Vanja Milinković-Savić", "nation": "Serbia", "primary": "GK", "secondary": [], "rating": 84},
+  {"name": "Strahinja Pavlović", "nation": "Serbia", "primary": "CB", "secondary": [], "rating": 83},
+  {"name": "Nikola Milenković", "nation": "Serbia", "primary": "CB", "secondary": [], "rating": 85},
+  {"name": "Filip Mladenović", "nation": "Serbia", "primary": "LB", "secondary": ["LM"], "rating": 77},
+  {"name": "Kosta Nedeljković", "nation": "Serbia", "primary": "RB", "secondary": [], "rating": 76},
+  {"name": "Nemanja Gudelj", "nation": "Serbia", "primary": "CDM", "secondary": ["CB"], "rating": 81},
+  {"name": "Saša Lukić", "nation": "Serbia", "primary": "CM", "secondary": ["CDM"], "rating": 81},
+  {"name": "Sergej Milinković-Savić", "nation": "Serbia", "primary": "CM", "secondary": ["CAM"], "rating": 87},
+  {"name": "Dušan Tadić", "nation": "Serbia", "primary": "CAM", "secondary": ["RW"], "rating": 85},
+  {"name": "Filip Kostić", "nation": "Serbia", "primary": "LW", "secondary": ["LB", "LM"], "rating": 83},
+  {"name": "Dušan Vlahović", "nation": "Serbia", "primary": "ST", "secondary": [], "rating": 86},
+  {"name": "Aleksandar Mitrović", "nation": "Serbia", "primary": "ST", "secondary": [], "rating": 85},
+  {"name": "Angus Gunn", "nation": "Scotland", "primary": "GK", "secondary": [], "rating": 77},
+  {"name": "Craig Gordon", "nation": "Scotland", "primary": "GK", "secondary": [], "rating": 78},
+  {"name": "Andy Robertson", "nation": "Scotland", "primary": "LB", "secondary": [], "rating": 87},
+  {"name": "Kieran Tierney", "nation": "Scotland", "primary": "LB", "secondary": ["CB"], "rating": 82},
+  {"name": "Grant Hanley", "nation": "Scotland", "primary": "CB", "secondary": [], "rating": 76},
+  {"name": "Jack Hendry", "nation": "Scotland", "primary": "CB", "secondary": [], "rating": 77},
+  {"name": "Aaron Hickey", "nation": "Scotland", "primary": "RB", "secondary": ["LB"], "rating": 79},
+  {"name": "Billy Gilmour", "nation": "Scotland", "primary": "CDM", "secondary": ["CM"], "rating": 80},
+  {"name": "Callum McGregor", "nation": "Scotland", "primary": "CM", "secondary": ["CDM"], "rating": 83},
+  {"name": "Scott McTominay", "nation": "Scotland", "primary": "CM", "secondary": ["CAM", "CDM"], "rating": 87},
+  {"name": "John McGinn", "nation": "Scotland", "primary": "CM", "secondary": ["CAM"], "rating": 85},
+  {"name": "James Forrest", "nation": "Scotland", "primary": "RW", "secondary": ["LW", "RM"], "rating": 77},
+  {"name": "Ché Adams", "nation": "Scotland", "primary": "ST", "secondary": [], "rating": 79},
+  {"name": "Uğurcan Çakır", "nation": "Turkey", "primary": "GK", "secondary": [], "rating": 83},
+  {"name": "Mert Günok", "nation": "Turkey", "primary": "GK", "secondary": [], "rating": 80},
+  {"name": "Ferdi Kadıoğlu", "nation": "Turkey", "primary": "LB", "secondary": ["RB"], "rating": 83},
+  {"name": "Merih Demiral", "nation": "Turkey", "primary": "CB", "secondary": [], "rating": 82},
+  {"name": "Abdülkerim Bardakcı", "nation": "Turkey", "primary": "CB", "secondary": [], "rating": 81},
+  {"name": "Zeki Çelik", "nation": "Turkey", "primary": "RB", "secondary": [], "rating": 79},
+  {"name": "İsmail Yüksek", "nation": "Turkey", "primary": "CDM", "secondary": ["CM"], "rating": 79},
+  {"name": "Hakan Çalhanoğlu", "nation": "Turkey", "primary": "CDM", "secondary": ["CM", "CAM"], "rating": 89},
+  {"name": "Orkun Kökçü", "nation": "Turkey", "primary": "CM", "secondary": ["CAM"], "rating": 83},
+  {"name": "Arda Güler", "nation": "Turkey", "primary": "CAM", "secondary": ["RW", "CM"], "rating": 87},
+  {"name": "Kenan Yıldız", "nation": "Turkey", "primary": "LW", "secondary": ["CAM", "ST"], "rating": 86},
+  {"name": "Barış Alper Yılmaz", "nation": "Turkey", "primary": "RW", "secondary": ["ST", "LW", "RM"], "rating": 82},
+  {"name": "Kerem Aktürkoğlu", "nation": "Turkey", "primary": "LW", "secondary": ["LM"], "rating": 82},
+  {"name": "Burak Yılmaz", "nation": "Turkey", "primary": "ST", "secondary": [], "rating": 83}
+];
+const TIERS = [
+  ['France','Brazil','Argentina','England','Spain','Germany','Portugal','Netherlands','Italy'],
+  ['Belgium','Croatia','Uruguay','Colombia','Morocco','Japan','South Korea','USA','Denmark','Switzerland','Norway','Sweden'],
+  ['Senegal','Nigeria','Egypt','Ivory Coast','Ghana','Mexico','Poland','Austria','Serbia','Scotland','Turkey']
+];
+const WEIGHTS = [55,30,15];
+const CODES = {
+  France:'fr', Brazil:'br', Argentina:'ar', England:'gb-eng', Spain:'es', Germany:'de', Portugal:'pt', Netherlands:'nl', Italy:'it',
+  Belgium:'be', Croatia:'hr', Uruguay:'uy', Colombia:'co', Morocco:'ma', Japan:'jp', 'South Korea':'kr', USA:'us', Denmark:'dk', Switzerland:'ch', Norway:'no', Sweden:'se',
+  Senegal:'sn', Nigeria:'ng', Egypt:'eg', 'Ivory Coast':'ci', Ghana:'gh', Mexico:'mx', Poland:'pl', Austria:'at', Serbia:'rs', Scotland:'gb-sct', Turkey:'tr'
+};
+const FORMATIONS = {
+  '4-3-3': [['LW','ST','RW'],['CM','CDM','CM'],['LB','CB','CB','RB'],['GK']],
+  '4-4-2': [['ST','ST'],['LM','CM','CM','RM'],['LB','CB','CB','RB'],['GK']],
+  '3-5-2': [['ST','ST'],['CAM'],['LM','CM','CM','RM'],['CB','CB','CB'],['GK']],
+  '4-2-3-1': [['ST'],['LW','CAM','RW'],['CDM','CDM'],['LB','CB','CB','RB'],['GK']],
+  '3-4-3': [['LW','ST','RW'],['LM','CM','CM','RM'],['CB','CB','CB'],['GK']]
+};
+const ZONE = {GK:'GK', LB:'DEF', CB:'DEF', RB:'DEF', CDM:'MID', CM:'MID', CAM:'MID', LM:'MID', RM:'MID', LW:'ATT', ST:'ATT', RW:'ATT'};
+const PHASES = ['Setup','Draft','Prediction','Reveal'];
+const byNation = Object.fromEntries(TIERS.flat().map(nation => [nation, PLAYERS.filter(p => p.nation === nation)]));
+const $ = id => document.getElementById(id);
+const pick = list => list[Math.floor(Math.random()*list.length)];
+const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
+const mean = values => values.reduce((a,b) => a+b,0)/values.length;
+const decimal = number => number.toFixed(1);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[øłđıæœß]/g,c=>({ø:'o',ł:'l',đ:'d',ı:'i',æ:'ae',œ:'oe',ß:'ss'}[c])).replace(/[^a-z0-9]/g,'');
+const kitShape = '<path d="m12 3-3 1-6 4 3 6 3-1v12h15V13l3 1 3-6-6-4-3-1c-1 3-7 3-9 0Z"/>';
+const iconPaths = {
+ pitch:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M9 3v4h6V3m-6 18v-4h6v4"/><circle cx="12" cy="12" r="2.5"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.4 2.4 0 0 1 4.7.4c0 1.6-2.5 1.8-2.5 3.7m0 3v.2"/>',
+ wand:'<path d="m4 20 12-12 2 2L6 22zm8-7 2 2M5 3v5m-2.5-2.5h5M18 2v4m-2-2h4m-1 10v5m-2.5-2.5h5"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ shirt:'<path d="m8 4-6 4 3 5 3-2v10h8V11l3 2 3-5-6-4c-2 3-6 3-8 0Z"/>',
+ layers:'<path d="m2 8 10-5 10 5-10 5zm0 5 10 5 10-5m-20 5 10 5 10-5"/>',
+ arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ sliders:'<path d="M3 7h6m5 0h7M3 17h11m5 0h2"/><circle cx="11" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/>',
+ x:'<path d="m5 5 14 14M19 5 5 19"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+ skip:'<path d="m3 5 10 7-10 7zm10 0 8 7-8 7z"/>',trophy:'<path d="M7 3h10v5c0 5-2 7-5 7s-5-2-5-7zm0 2H3c0 5 2 7 5 7m9-7h4c0 5-2 7-5 7m-4 3v5m-4 1h8"/>'
+};
+function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[name]+'</svg>';}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+function flag(nation){
+  const code=CODES[nation];
+  let fallback;
+  if(code.startsWith('gb-')){
+    fallback=code==='gb-eng'?'🏴\u{e0067}\u{e0062}\u{e0065}\u{e006e}\u{e0067}\u{e007f}':'🏴\u{e0067}\u{e0062}\u{e0073}\u{e0063}\u{e0074}\u{e007f}';
+  }else{fallback=Array.from(code,c=>String.fromCodePoint(127397+c.toUpperCase().charCodeAt(0))).join('');}
+  return '<span class="flag-img" aria-hidden="true"><span>'+fallback+'</span><img src="https://flagcdn.com/w80/'+code+'.png" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true"></span>';
+}
+function initialGame(formations=['4-3-3','4-4-2']){
+  return {phase:0,formations,teams:[Array(11).fill(null),Array(11).fill(null)],draws:{},used:new Set(),nation:null,skips:3,result:null,closeCall:false};
+}
+let game=initialGame();
+let selectedSlot=null;
+const modal=$('modal');
+function available(nation){return byNation[nation].filter(p=>!game.used.has(p.name));}
+function drawNation(exclude){
+  const pools=TIERS.map(tier=>tier.filter(n=>(game.draws[n]||0)<3 && n!==exclude && available(n).length));
+  let roll=Math.random()*WEIGHTS.reduce((sum,w,i)=>sum+(pools[i].length?w:0),0);
+  for(let i=0;i<pools.length;i++){
+    if(!pools[i].length)continue;
+    roll-=WEIGHTS[i];
+    if(roll<0){game.nation=pick(pools[i]);game.draws[game.nation]=(game.draws[game.nation]||0)+1;return;}
+  }
+  throw new Error('No eligible nation remains.');
+}
+function start(){
+  if(game.phase!==0)return;
+  game.phase=1;drawNation();render();
+}
+function skipNation(){
+  if(game.phase!==1||!game.skips)return;
+  game.skips--;drawNation(game.nation);render();
+}
+function fit(player,position){
+  if(player.primary===position)return {type:'primary',penalty:0};
+  if(player.secondary.includes(position))return {type:'secondary',penalty:4};
+  const from=ZONE[player.primary],to=ZONE[position];
+  let penalty=25;
+  if(from===to)penalty=10;
+  else if(from==='GK'||to==='GK')penalty=35;
+  else if([from,to].includes('DEF')&&[from,to].includes('ATT'))penalty=30;
+  return {type:'mismatch',penalty};
+}
+function commit(team,index,player){
+  if(game.phase!==1||game.teams[team][index]||!player||player.nation!==game.nation||game.used.has(player.name))return false;
+  game.teams[team][index]=player;game.used.add(player.name);
+  if(game.used.size===22){game.phase=2;game.nation=null;}else{drawNation();}
+  return true;
+}
+function autoFill(){
+  if(game.phase===0)start();
+  while(game.phase===1){
+    const players=available(game.nation),options=[];
+    game.formations.forEach((formation,t)=>FORMATIONS[formation].flat().forEach((pos,i)=>{
+      if(game.teams[t][i])return;
+      players.forEach(p=>options.push({t,i,p,priority:p.rating-fit(p,pos).penalty+Math.random()*9}));
+    }));
+    const best=options.reduce((best,next)=>next.priority>best.priority?next:best);
+    commit(best.t,best.i,best.p);
+  }
+  render();if(game.phase===2)openPrediction();
+}
+function grade(team,formation){
+  const positions=FORMATIONS[formation].flat();
+  const rows=team.map((p,i)=>{
+    const pos=positions[i],match=fit(p,pos);
+    return {p,pos,type:match.type,penalty:match.penalty,value:p.rating-match.penalty,unit:ZONE[pos]==='GK'?'DEF':ZONE[pos]};
+  });
+  const units={};
+  for(const unit of ['ATT','MID','DEF'])units[unit]=mean(rows.filter(r=>r.unit===unit).map(r=>r.value));
+  return {rows,...units};
+}
+function simulate(){
+  const sides=game.teams.map((s,i)=>grade(s,game.formations[i]));
+  sides.forEach((s,i)=>{s.boost=s.MID>sides[1-i].MID;s.attack=s.ATT*(s.boost?1.06:1);});
+  sides.forEach((s,i)=>{
+    s.edge=s.attack-sides[1-i].DEF;
+    s.strength=Math.round(10*clamp(.34*s.attack+.26*s.MID+.4*s.DEF+.15*s.edge,0,100))/10;
+    s.goals=clamp(Math.round(1.35+s.edge/11),0,5);
+  });
+  const gap=Math.round(Math.abs(sides[0].strength-sides[1].strength)*10)/10;
+  let winner,shootout=null;
+  if(gap===0){
+    winner=Math.random()<.5?0:1;
+    const level=Math.round((sides[0].goals+sides[1].goals)/2);
+    sides[0].goals=level;sides[1].goals=level;
+    const losing=pick([3,4,5]);shootout=[losing,losing];shootout[winner]++;
+  }else{
+    winner=sides[0].strength>sides[1].strength?0:1;
+    const win=sides[winner],lose=sides[1-winner];
+    if(win.goals<=lose.goals){lose.goals=clamp(Math.round((win.goals+lose.goals)/2)-1,0,4);win.goals=lose.goals+1;}
+  }
+  return {sides,gap,winner,shootout};
+}
+function predict(team){
+  if(game.phase!==2)return;
+  const result=simulate();
+  result.prediction=team;result.close=game.closeCall;result.correct=team===result.winner;
+  result.success=result.correct&&(!result.close||result.gap<=2.5);
+  result.points=result.success?(result.close?2:1):0;
+  game.phase=3;game.result=result;modal.close();render();$('stage').scrollIntoView({block:'start'});
+}
+function fieldLines(){return '<svg class="field-lines" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="12" width="572" height="376" rx="1"/><path d="M14 200h572M192 12v55h216V12m-165 0v22h114V12M192 388v-55h216v55m-165 0v-22h114v22M261 67q39 40 78 0m-78 266q39-40 78 0"/><ellipse cx="300" cy="200" rx="51" ry="46"/><g fill="#d2e9cd" fill-opacity=".65" stroke="none"><circle cx="300" cy="200" r="2.5"/><circle cx="300" cy="54" r="2"/><circle cx="300" cy="346" r="2"/></g><path d="M14 24q12 0 12-12m548 0q0 12 12 12M14 376q12 0 12 12m548 0q0-12 12-12"/></svg>';}
+function kit(){
+  return '<span class="shirt"><svg viewBox="0 0 33 27" aria-hidden="true"><g fill="currentColor" stroke="#153e37" stroke-width="1">'+kitShape+'</g><path d="m11 4 1.5 20h3l-.7-18m7-2-1.7 20h-2.6l.8-18" fill="#173b41" opacity=".22"/><path d="m4 10 3 2m18 0 3-2" fill="none" stroke="#173b41" opacity=".55"/><path d="M15 15h4m-2-2v4" stroke="#244644" stroke-width="1.3"/></svg></span>';
+}
+const teamName=t=>'Team '+(t===0?'A':'B');
+function teamHTML(t){
+  const name=teamName(t),letter=t===0?'A':'B',formation=game.formations[t],count=game.teams[t].filter(Boolean).length;
+  const selector=game.phase===0?'<div class="select-wrap"><select data-formation="'+t+'" aria-label="'+name+' formation">'+Object.keys(FORMATIONS).map(f=>'<option'+(f===formation?' selected':'')+'>'+f+'</option>').join('')+'</select>'+icon('down')+'</div>':'<span class="formation-tag">'+formation+'</span>';
+  let i=0;
+  const rows=FORMATIONS[formation].map(row=>'<div class="row">'+row.map(pos=>{
+    const index=i++,p=game.teams[t][index],revealed=game.phase===3;
+    const match=p&&revealed?fit(p,pos):null;
+    const info=p?p.name+' · '+p.nation+' · '+[p.primary,...p.secondary].join('/')+(revealed?' · '+p.rating+' base − '+match.penalty+' = '+(p.rating-match.penalty):''):'Empty '+pos;
+    const content=p?'<span class="pos">'+pos+'</span><span class="player-name">'+escapeHTML(p.name)+'</span>'+(revealed?'<span class="rating">'+(match.penalty?'<small>'+p.rating+' → </small>':'')+(p.rating-match.penalty)+'</span>':''):kit()+'<span class="pos">'+pos+'</span>';
+    const openable=game.phase===1&&!p;
+    return '<button type="button" class="slot '+(p?'filled ':'')+(match?match.type:'')+'" data-team="'+t+'" data-slot="'+index+'" aria-label="'+escapeHTML(name+' '+pos+' · '+info)+'" title="'+escapeHTML(info)+'" '+(openable?'':'disabled')+'>'+content+'</button>';
+  }).join('')+'</div>').join('');
+  return '<article class="team '+(t?'b':'a')+'"><div class="team-head"><div class="crest" aria-hidden="true">'+letter+'</div><div class="team-title"><h3>'+name+'</h3><span class="count">'+count+' / 11 drafted</span></div>'+selector+'</div><div class="pitch '+(FORMATIONS[formation].length===5?'five-rows':'')+'">'+fieldLines()+'<div class="rows">'+rows+'</div></div><div class="team-foot"><span><i class="swatch"></i>'+(t?'Amber':'Cyan')+' XI</span><span>'+(game.phase===3?'Strength '+decimal(game.result.sides[t].strength)+'/100':'Starting XI')+'</span></div></article>';
+}
+function renderStage(){
+  const stage=$('stage');
+  let symbol='',headline='',subtitle='',actions='',kicker='';
+  if(game.phase===0){
+    symbol='<div class="stage-icon">'+icon('sliders')+'</div>';headline='Match setup';
+    subtitle='Choose a formation for each team to start your draft.';
+    actions='<button class="cta" id="start">Start Draft '+icon('arrow')+'</button>';
+  }else if(game.phase===1){
+    symbol='<div class="stage-flag">'+flag(game.nation)+'</div>';headline=game.nation;
+    kicker='<span class="progress-text">Pick '+String(game.used.size+1).padStart(2,'0')+' / 22 · Tier '+(TIERS.findIndex(t=>t.includes(game.nation))+1)+'</span>';
+    subtitle='Choose an empty position on either pitch.';
+    actions='<button class="quiet" id="skip" '+(!game.skips?'disabled':'')+'>'+icon('skip')+' Skip nation ('+game.skips+')</button>';
+  }else if(game.phase===2){
+    symbol='<div class="stage-icon">'+icon('trophy')+'</div>';headline='Make your prediction';subtitle='Both starting XIs are complete. Which team wins?';
+    actions='<button class="cta" id="open-prediction">Predict winner '+icon('arrow')+'</button>';
+  }else{
+    const r=game.result;
+    symbol='<div class="stage-icon">'+icon('trophy')+'</div>';
+    kicker='<span class="progress-text result-label '+(r.success?'':'loss')+'">'+(r.success?'CORRECT PREDICTION':'WRONG PREDICTION')+'</span>';
+    headline='Team A '+r.sides[0].goals+' – '+r.sides[1].goals+' Team B';
+    subtitle=(r.shootout?teamName(r.winner)+' wins '+r.shootout[r.winner]+'–'+r.shootout[1-r.winner]+' on penalties. ':teamName(r.winner)+' wins. ')+'Your pick: '+teamName(r.prediction)+'. '+(r.close?'Close Call '+(r.gap<=2.5?'hit':'missed')+' ('+decimal(r.gap)+' apart). ':'')+'+'+r.points+' '+(r.points===1?'point':'points')+'.';
+    actions='<button class="cta" id="again">New match '+icon('arrow')+'</button>';
+  }
+  stage.innerHTML=symbol+'<div class="stage-info">'+kicker+'<h2 '+(game.phase===3?'class="scoreline"':'')+'>'+headline+'</h2><p>'+subtitle+'</p></div><div class="stage-actions">'+actions+'</div>';
+}
+function renderReport(){
+  const {sides,gap}=game.result;
+  const unitLeader=(side,unit)=>side.rows.filter(r=>r.unit===unit).reduce((a,b)=>a.value>=b.value?a:b);
+  const mid=sides[0].MID>=sides[1].MID?0:1, other=1-mid;
+  const m=sides[mid],o=sides[other];
+  const midfield=m.boost?teamName(mid)+' won midfield '+decimal(m.MID)+' to '+decimal(o.MID)+'. '+unitLeader(m,'MID').p.name+' led the unit, earning the attack a 6% boost.':unitLeader(m,'MID').p.name+' and '+unitLeader(o,'MID').p.name+' anchored evenly rated midfields ('+decimal(m.MID)+' each). Both attacks played at base strength.';
+  const battles=sides.map((s,i)=>{
+    const rival=sides[1-i],a=unitLeader(s,'ATT'),d=unitLeader(rival,'DEF');
+    const phrase=s.edge>2?'had the advantage over':s.edge< -2?'was contained by':'was closely matched with';
+    return teamName(i)+'’s attack, led by '+a.p.name+' ('+decimal(s.attack)+' effective ATT), '+phrase+' '+d.p.name+'’s defensive unit ('+decimal(rival.DEF)+' including GK).';
+  });
+  const metrics=[['Attack','ATT'],['Midfield','MID'],['Defence + GK','DEF'],['Effective attack','attack'],['Match strength / 100','strength']];
+  $('report').innerHTML='<h3>Tactical match report</h3><ul>'+[midfield,...battles].map(line=>'<li>'+escapeHTML(line)+'</li>').join('')+'</ul><table class="scores"><thead><tr><th scope="col">Unit ratings</th><th scope="col">Team A</th><th scope="col">Team B</th></tr></thead><tbody>'+metrics.map(([label,key])=>'<tr><th scope="row">'+label+'</th>'+sides.map(s=>'<td>'+decimal(s[key])+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>Match strength gap: '+decimal(gap)+' points. Pitch cards show base → adjusted rating wherever a penalty applies.</p>';
+}
+function render(){
+  $('steps').innerHTML=PHASES.map((p,i)=>'<li class="step '+(i===game.phase?'active':i<game.phase?'done':'')+'" '+(i===game.phase?'aria-current="step"':'')+'><b>'+(i<game.phase?'✓':String(i+1).padStart(2,'0'))+'</b>'+p+'</li>').join('');
+  renderStage();$('teams').innerHTML=teamHTML(0)+teamHTML(1);
+  $('auto').disabled=game.phase>=2;$('legend').hidden=game.phase!==3;$('report').hidden=game.phase!==3;
+  $('foot-msg').textContent=game.phase===3?'Full time · all ratings revealed.':'Player ratings stay hidden until full time.';
+  if(game.phase===3)renderReport();
+  $('announce').textContent=game.phase===1?'Pick '+(game.used.size+1)+' of 22. '+game.nation+'. '+game.skips+' skips available.':PHASES[game.phase];
+}
+function showModal(title,body){
+  $('modal-body').innerHTML='<div class="modal-head"><h2 id="modal-title">'+title+'</h2><button class="icon-only" aria-label="Close" data-close>'+icon('x')+'</button></div>'+body;
+  if(!modal.open)modal.showModal();
+}
+function openPlayers(team,index){
+  if(game.phase!==1||game.teams[team][index])return;
+  selectedSlot={team,index};
+  const pos=FORMATIONS[game.formations[team]].flat()[index];
+  showModal('Draft for '+teamName(team),'<p class="modal-desc">'+game.nation+' · '+pos+' slot</p><label class="input-wrap">'+icon('search')+'<input id="query" type="search" autocomplete="off" placeholder="Search players…" aria-label="Search '+game.nation+' players"></label><div id="choices" class="choices" aria-label="Available players"></div><div class="sr-only" id="search-count" role="status"></div>');
+  listPlayers();$('query').focus();$('query').addEventListener('input',listPlayers);
+}
+function listPlayers(){
+  const {team,index}=selectedSlot,pos=FORMATIONS[game.formations[team]].flat()[index],q=normalize($('query').value);
+  const matching=available(game.nation).filter(p=>normalize(p.name).includes(q)).sort((a,b)=>fit(a,pos).penalty-fit(b,pos).penalty||a.name.localeCompare(b.name));
+  $('choices').innerHTML=matching.length?matching.map(p=>'<button class="choice" data-player="'+escapeHTML(p.name)+'"><span><strong>'+escapeHTML(p.name)+'</strong><small>'+p.primary+' · '+(p.secondary.length?'Also '+p.secondary.join(' / '):'Primary only')+'</small></span>'+icon('arrow')+'</button>').join(''):'<p class="no-results">No matching players. Try a shorter name.</p>';
+  $('search-count').textContent=matching.length+' matching players.';$('choices').scrollTop=0;
+}
+function openPrediction(){
+  if(game.phase!==2)return;
+  showModal('Which team wins this matchup?','<p class="modal-desc">A correct winner earns 1 point. Close this window to review the two XIs.</p><label class="close-call"><input type="checkbox" id="close-call" role="switch" '+(game.closeCall?'checked':'')+'><span><strong>Close Call · 2× points</strong><small>Call the winner and a strength gap of 2.5 or less for 2 points. Miss either call and score 0.</small></span></label><div class="prediction-options"><button class="pick-team" data-predict="0">Team A Wins</button><button class="pick-team b" data-predict="1">Team B Wins</button></div>');
+  $('close-call').onchange=e=>game.closeCall=e.target.checked;
+}
+function openHelp(){
+  showModal('How to play','<ol class="rules"><li><strong>Set the formations.</strong> Choose the shape for each XI, then start the draft.</li><li><strong>Draft 22 players.</strong> Use the drawn nation on any empty slot. Search by name or browse the list. Each player can appear once.</li><li><strong>Manage the draw.</strong> Tier 1 has a 55% chance, Tier 2 has 30%, and Tier 3 has 15%. Each nation can appear three times, including skips. You have three shared skips.</li><li><strong>Read the pitch.</strong> Primary positions keep the base rating. Secondary positions cost 4 points, same-zone mismatches cost 10, and cross-zone moves cost 25. Switching attack and defence costs 30, and switching into or out of goal costs 35.</li><li><strong>Call the result.</strong> The stronger midfield boosts its attack by 6%. Each attack meets the opposing defence and keeper. A correct winner earns 1 point. Close Call stakes that point for a double if the strength gap is 2.5 or less.</li></ol><p class="modal-desc">The player pool mixes current and former internationals. Ratings are custom game values. An exact strength tie goes to a simulated penalty shootout.</p><button class="cta" data-close>Got it</button>');
+}
+$('help').onclick=openHelp;$('auto').onclick=autoFill;
+$('stage').addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  if(id==='start')start();
+  if(id==='skip')skipNation();
+  if(id==='open-prediction')openPrediction();
+  if(id==='again'){game=initialGame([...game.formations]);render();$('start').focus();}
+});
+$('teams').addEventListener('change',e=>{
+  if(game.phase!==0||!e.target.matches('select'))return;
+  const t=Number(e.target.dataset.formation);
+  game.formations[t]=e.target.value;render();document.querySelector('[data-formation="'+t+'"]').focus();
+});
+$('teams').addEventListener('click',e=>{
+  const el=e.target.closest('button[data-slot]');
+  if(el)openPlayers(Number(el.dataset.team),Number(el.dataset.slot));
+});
+modal.addEventListener('click',e=>{
+  if(e.target===modal){
+    const r=modal.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+    return;
+  }
+  const el=e.target.closest('button');
+  if(!el)return;
+  if(el.hasAttribute('data-close')){modal.close();return;}
+  if(el.hasAttribute('data-predict')){predict(Number(el.dataset.predict));return;}
+  if(el.hasAttribute('data-player')&&selectedSlot){
+    const p=byNation[game.nation].find(player=>player.name===el.dataset.player);
+    if(commit(selectedSlot.team,selectedSlot.index,p)){
+      modal.close();render();
+      if(game.phase===2)openPrediction();
+      else document.querySelector('.slot:not(:disabled)')?.focus({preventScroll:true});
+    }
+  }
+});
+modal.addEventListener('keydown',e=>{
+  if(!$('query'))return;
+  const buttons=Array.from($('choices').querySelectorAll('button'));
+  const current=buttons.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'&&buttons.length){e.preventDefault();buttons[Math.min(current+1,buttons.length-1)].focus();}
+  if(e.key==='ArrowUp'&&current>=0){e.preventDefault();(current?buttons[current-1]:$('query')).focus();}
+  if(e.key==='Enter'&&e.target===$('query')&&buttons.length){e.preventDefault();buttons[0].click();}
+});
+render();
+
+</script></body></html>
